@@ -36,63 +36,86 @@ export function adjustHex(hex: string, amount: number): string {
   return `#${c.getHexString()}`;
 }
 
-export function createClubEmblemTexture(bgColor: string, accentColor: string): THREE.CanvasTexture {
+export function createClubEmblemTexture(
+  bgColor: string,
+  accentColor: string,
+  aspectRatio = 1,
+): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d')!;
 
   ctx.fillStyle = bgColor;
-  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillRect(0, 0, 1024, 1024);
 
   // Varsity chest stripe
   ctx.fillStyle = accentColor;
   ctx.globalAlpha = 0.18;
-  ctx.fillRect(0, 170, 512, 160);
+  ctx.fillRect(0, 340, 1024, 320);
   ctx.globalAlpha = 1;
 
-  // Center shield badge
+  // Compensate for plane aspect ratio so badge & 👾 mascot never stretch when bodyWidthScale/heightScale change
   ctx.save();
-  ctx.translate(256, 230);
+  ctx.translate(512, 470);
+  const scaleX = aspectRatio > 1 ? 1 / aspectRatio : 1;
+  const scaleY = aspectRatio < 1 ? aspectRatio : 1;
+  ctx.scale(scaleX, scaleY);
+
+  // Outer badge ring
   ctx.fillStyle = accentColor;
   ctx.beginPath();
-  ctx.arc(0, 0, 108, 0, Math.PI * 2);
+  ctx.arc(0, 0, 224, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#2e1065';
   ctx.beginPath();
-  ctx.arc(0, 0, 92, 0, Math.PI * 2);
+  ctx.arc(0, 0, 192, 0, Math.PI * 2);
   ctx.fill();
 
-  // Dice icon inside badge
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.roundRect(-38, -42, 76, 76, 14);
-  ctx.fill();
-
-  ctx.fillStyle = '#7c3aed';
-  const pips = [
-    [-18, -22],
-    [18, -22],
-    [0, -4],
-    [-18, 14],
-    [18, 14],
+  // Crisp 11x8 pixel-art 👾 Space Invader mascot
+  const invaderRows = [
+    '..1.....1..',
+    '...1...1...',
+    '..1111111..',
+    '.11.111.11.',
+    '11111111111',
+    '1.1111111.1',
+    '1.1.....1.1',
+    '...11.11...',
   ];
-  for (const [px, py] of pips) {
-    ctx.beginPath();
-    ctx.arc(px, py, 6.5, 0, Math.PI * 2);
-    ctx.fill();
+  const cell = 22;
+  const gridW = 11 * cell;
+  const gridH = 8 * cell;
+  const startX = -gridW / 2;
+  const startY = -gridH / 2 - 14;
+
+  // Main alien body in bright lavender-violet
+  ctx.fillStyle = '#c084fc';
+  for (let r = 0; r < invaderRows.length; r++) {
+    for (let c = 0; c < invaderRows[r].length; c++) {
+      if (invaderRows[r][c] === '1') {
+        ctx.fillRect(startX + c * cell, startY + r * cell, cell + 0.5, cell + 0.5);
+      }
+    }
   }
+
+  // Cute glowing cyan-white eyes inside row 3
+  ctx.fillStyle = '#fde047';
+  ctx.fillRect(startX + 3 * cell, startY + 3 * cell, cell + 0.5, cell + 0.5);
+  ctx.fillRect(startX + 7 * cell, startY + 3 * cell, cell + 0.5, cell + 0.5);
 
   // Club text
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 38px sans-serif';
+  ctx.font = '900 74px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('유희왕 MT', 0, 145);
+  ctx.fillText('유희왕 MT', 0, 295);
   ctx.restore();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
   texture.needsUpdate = true;
   return texture;
 }
@@ -175,7 +198,7 @@ export function createBoardgameBoxTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-export function createKnitTexture(baseColor: string): THREE.CanvasTexture {
+export function createKnitTexture(baseColor: string, repeatX = 3, repeatY = 3): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
   canvas.height = 256;
@@ -205,7 +228,8 @@ export function createKnitTexture(baseColor: string): THREE.CanvasTexture {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(3, 3);
+  texture.repeat.set(repeatX, repeatY);
+  texture.anisotropy = 8;
   texture.needsUpdate = true;
   return texture;
 }

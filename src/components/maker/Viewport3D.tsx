@@ -81,7 +81,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({ config, onRandomize }) =
 
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1.5, 2]}
         camera={{ position: FRONT_POS, fov: 35, near: 0.1, far: 50 }}
         gl={{ antialias: true, alpha: true }}
         className="h-full w-full touch-none"
@@ -95,7 +95,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({ config, onRandomize }) =
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
-          shadow-bias={-0.0005}
+          shadow-bias={-0.0002}
+          shadow-normalBias={0.035}
         />
         <directionalLight position={[-4, 2.5, 3]} intensity={0.65} color="#e9d5ff" />
         <directionalLight position={[0.5, 3.5, -4.5]} intensity={0.6} color="#c4b5fd" />

@@ -423,7 +423,12 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
           strokeLinejoin="round"
         />
         {partId === 'club_uniform' && (
-          <circle cx="32" cy="34" r="6" fill="#fde047" stroke={stroke} strokeWidth="1.6" />
+          <>
+            <circle cx="32" cy="34" r="8" fill="#2e1065" stroke="#ddd6fe" strokeWidth="1.5" />
+            <rect x="27" y="31" width="10" height="6" rx="1" fill="#c084fc" />
+            <rect x="29" y="33" width="2" height="2" fill="#fde047" />
+            <rect x="33" y="33" width="2" height="2" fill="#fde047" />
+          </>
         )}
         {partId === 'hoodie' && (
           <rect x="24" y="38" width="16" height="9" rx="3" fill="#fff" opacity="0.35" />

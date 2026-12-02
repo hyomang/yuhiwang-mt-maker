@@ -24,7 +24,11 @@ export function buildTopParts(config: CharacterConfig, m: BodyMetrics): TopBuild
   const mainMat =
     config.topStyle === 'knit'
       ? new THREE.MeshStandardMaterial({
-          map: createKnitTexture(config.topColor),
+          map: createKnitTexture(
+            config.topColor,
+            3 * (m.torsoW / 0.74),
+            3 * (m.torsoH / 0.76),
+          ),
           roughness: 0.85,
           metalness: 0.02,
         })
@@ -146,16 +150,22 @@ export function buildTopParts(config: CharacterConfig, m: BodyMetrics): TopBuild
     }
 
     case 'club_uniform': {
-      // Varsity club uniform: ribbed trim + custom '유희왕 MT' chest crest
+      // Varsity club uniform: ribbed trim + aspect-corrected crisp 👾 '유희왕 MT' chest crest
       addTorsoBox(m.torsoW * 0.52, 0.075, m.torsoD * 0.68, 0, topY + 0.01, 0, accentMat, 0, 0, 0, 0.025);
       addTorsoBox(shellW + 0.015, 0.085, shellD + 0.015, 0, botY + 0.042, 0, accentMat, 0, 0, 0, 0.025);
 
-      const emblemTex = createClubEmblemTexture(config.topColor, config.topAccentColor);
+      const emblemW = m.torsoW * 0.76;
+      const emblemH = m.torsoH * 0.68;
+      const emblemTex = createClubEmblemTexture(
+        config.topColor,
+        config.topAccentColor,
+        emblemW / emblemH,
+      );
       const emblemPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(m.torsoW * 0.76, m.torsoH * 0.68),
+        new THREE.PlaneGeometry(emblemW, emblemH),
         new THREE.MeshStandardMaterial({ map: emblemTex, roughness: 0.6, metalness: 0.04 }),
       );
-      emblemPlane.position.set(0, m.torsoCenterY + 0.03, shellD / 2 + 0.003);
+      emblemPlane.position.set(0, m.torsoCenterY + 0.03, shellD / 2 + 0.004);
       torsoGroup.add(emblemPlane);
       break;
     }
