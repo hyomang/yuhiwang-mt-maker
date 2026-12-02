@@ -323,16 +323,16 @@ export function createFaceTexture(config: CharacterConfig): THREE.CanvasTexture 
     ctx.translate(x, y);
     ctx.scale(eyeScale, eyeScale);
 
-    // Expression wink OR wink_eye overrides right eye (viewer's right, side === 1)
+    // Expression wink OR wink_eye draws cute "<" on viewer's right eye (ㅇ<)
     if ((config.expression === 'wink' || eyeType === 'wink_eye') && side === 1) {
       ctx.strokeStyle = '#111111';
       ctx.lineWidth = 22;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(-68, -32);
-      ctx.quadraticCurveTo(20, -6, 62, 2);
-      ctx.quadraticCurveTo(14, 18, -62, 42);
+      ctx.moveTo(60, -32);
+      ctx.quadraticCurveTo(-18, -6, -58, 2);
+      ctx.quadraticCurveTo(-14, 18, 58, 40);
       ctx.stroke();
       ctx.restore();
       return;

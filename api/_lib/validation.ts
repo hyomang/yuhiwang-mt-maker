@@ -205,6 +205,9 @@ export function validateCharacterConfig(
   if (c.noseShape !== undefined && (typeof c.noseShape !== 'string' || !NOSE_SHAPES.has(c.noseShape))) {
     return { ok: false, error: '유효하지 않은 파츠 값입니다: noseShape' };
   }
+  if (c.hairAccentColor !== undefined && (typeof c.hairAccentColor !== 'string' || !HEX_COLOR_RE.test(c.hairAccentColor))) {
+    return { ok: false, error: '색상 값이 올바르지 않습니다: hairAccentColor' };
+  }
   if (c.faceShape !== undefined && (typeof c.faceShape !== 'string' || !FACE_SHAPES.has(c.faceShape))) {
     return { ok: false, error: '유효하지 않은 파츠 값입니다: faceShape' };
   }

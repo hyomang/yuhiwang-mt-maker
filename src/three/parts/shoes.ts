@@ -73,12 +73,13 @@ export function buildShoePair(
 
       case 'slippers': {
         const skinMat = createMatteMaterial(skinColor, 0.72, 0.02);
-        // Flat slipper sole
-        addPart(footW + 0.01, 0.038, footD, 0, 0.019, 0.035, soleMat, 0.015);
+        const strapWhiteMat = createMatteMaterial('#f8fafc', 0.55, 0.03);
+        // Slipper sole uses selected shoe color
+        addPart(footW + 0.01, 0.042, footD, 0, 0.021, 0.035, shoeMat, 0.015);
         // Visible bare foot / toes resting on slipper
-        addPart(footW * 0.86, 0.08, footD * 0.88, 0, 0.072, 0.035, skinMat, 0.03);
-        // Slide strap across midfoot
-        addPart(footW + 0.02, 0.055, footD * 0.42, 0, 0.095, 0.05, shoeMat, 0.022);
+        addPart(footW * 0.86, 0.08, footD * 0.88, 0, 0.075, 0.035, skinMat, 0.03);
+        // Slide strap fixed in crisp white
+        addPart(footW + 0.02, 0.055, footD * 0.42, 0, 0.098, 0.05, strapWhiteMat, 0.022);
         break;
       }
     }

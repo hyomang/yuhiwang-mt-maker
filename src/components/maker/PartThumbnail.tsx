@@ -15,12 +15,14 @@ interface PartThumbnailProps {
     | 'beard';
   partId: string;
   accentColor?: string;
+  secondaryColor?: string;
 }
 
 export const PartThumbnail: React.FC<PartThumbnailProps> = ({
   category,
   partId,
   accentColor = '#7c3aed',
+  secondaryColor = '#9333ea',
 }) => {
   const stroke = '#3b0764';
 
@@ -97,7 +99,7 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
         {partId === 'wink' && (
           <>
             <circle cx="24" cy="29" r="3.2" fill={stroke} />
-            <path d="M36 26 L42 29 L36 32" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M44 26 L36 29 L44 32" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M24 39 Q32 45 40 39" fill="none" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" />
           </>
         )}
@@ -136,7 +138,7 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
             <ellipse cx="21" cy="32" rx="7" ry="8" fill="#fff" stroke={bold} strokeWidth="2.4" />
             <circle cx="21" cy="32" r="4.5" fill={accentColor} />
             <circle cx="19.5" cy="30" r="1.6" fill="#fff" />
-            <path d="M37 27 L46 32 L37 37" fill="none" stroke={bold} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M47 27 L37 32 L47 37" fill="none" stroke={bold} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           </>
         ) : partId === 'chic_half' || partId === 'sleepy' ? (
           <>
@@ -363,7 +365,7 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
         )}
         {partId === 'twotone_wolf' && (
           <>
-            <path d="M14 44 L11 54 L20 50 L20 34 L44 34 L44 50 L53 54 L50 44 Z" fill="#9333ea" stroke={stroke} strokeWidth="1.6" />
+            <path d="M14 44 L11 54 L20 50 L20 34 L44 34 L44 50 L53 54 L50 44 Z" fill={secondaryColor} stroke={stroke} strokeWidth="1.6" />
             <path d="M12 26 L18 11 L26 14 L32 8 L38 14 L46 11 L52 26 L44 24 L32 18 L20 24 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
           </>
         )}
@@ -472,8 +474,8 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
           <path d="M16 14 L32 14 L34 36 L50 38 L50 48 L16 48 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
         ) : partId === 'slippers' ? (
           <>
-            <rect x="14" y="38" width="36" height="9" rx="4" fill="#f8fafc" stroke={stroke} strokeWidth="2.2" />
-            <rect x="22" y="30" width="16" height="10" rx="4" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <rect x="14" y="38" width="36" height="9" rx="4" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+            <rect x="22" y="30" width="16" height="10" rx="4" fill="#f8fafc" stroke={stroke} strokeWidth="2" />
           </>
         ) : (
           <>
@@ -637,7 +639,7 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
       {partId === 'wave' && (
         <>
           <line x1="25" y1="25" x2="20" y2="38" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
-          <path d="M39 25 L49 12" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <path d="M39 25 L48 18 L45 10" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </>
       )}
       {partId === 'arms_crossed' && (
@@ -648,8 +650,8 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
       )}
       {partId === 'cheer' && (
         <>
-          <line x1="25" y1="25" x2="15" y2="11" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
-          <line x1="39" y1="25" x2="49" y2="11" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <path d="M25 25 L16 17 L19 9" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M39 25 L48 17 L45 9" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </>
       )}
       {partId === 'hold_prop' && (

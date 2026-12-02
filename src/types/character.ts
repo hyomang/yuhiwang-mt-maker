@@ -193,6 +193,7 @@ export interface CharacterConfig {
   // 헤어
   hairStyle: HairStyle;
   hairColor: string;
+  hairAccentColor: string;
 
   // 상의
   topStyle: TopStyle;
@@ -262,6 +263,7 @@ export const DEFAULT_CHARACTER_CONFIG: CharacterConfig = {
 
   hairStyle: 'comma_wave',
   hairColor: '#2D2238',
+  hairAccentColor: '#9333EA',
 
   topStyle: 'club_uniform',
   topColor: '#6D28D9',

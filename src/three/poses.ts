@@ -39,12 +39,12 @@ export function getPoseSpec(pose: PoseId, prop: PropId): CharacterPoseSpec {
       };
 
     case 'wave':
-      // Raised overhead left arm with gentle inward elbow bend (elbow.x = 0 avoids outward twist)
+      // Raised left arm with elbow curving gracefully INWARD toward the head
       return {
         torsoTilt: { x: 0, y: 0.04, z: -0.03 },
         headTilt: { x: -0.02, y: -0.05, z: 0.07 },
-        leftShoulder: { x: -0.08, y: 0, z: 2.74 },
-        leftElbow: { x: 0, y: 0, z: -0.28 },
+        leftShoulder: { x: -0.08, y: 0, z: 2.55 },
+        leftElbow: { x: 0, y: 0, z: 0.48 },
         rightShoulder: hasProp ? { x: -0.68, y: 0, z: -0.14 } : { x: 0.05, y: 0, z: -0.09 },
         rightElbow: hasProp ? { x: -0.45, y: 0, z: 0 } : { x: -0.14, y: 0, z: 0 },
         leftHip: { x: 0, y: 0, z: 0.025 },
@@ -70,14 +70,14 @@ export function getPoseSpec(pose: PoseId, prop: PropId): CharacterPoseSpec {
       };
 
     case 'cheer':
-      // Both arms raised high overhead curving slightly inward (elbow.x = 0 keeps arms natural)
+      // Both arms raised high with elbows curving gracefully INWARD
       return {
         torsoTilt: { x: -0.02, y: 0, z: 0 },
         headTilt: { x: -0.05, y: 0, z: 0 },
-        leftShoulder: { x: -0.06, y: 0, z: 2.86 },
-        leftElbow: { x: 0, y: 0, z: -0.2 },
-        rightShoulder: { x: -0.06, y: 0, z: -2.86 },
-        rightElbow: { x: 0, y: 0, z: 0.2 },
+        leftShoulder: { x: -0.06, y: 0, z: 2.65 },
+        leftElbow: { x: 0, y: 0, z: 0.46 },
+        rightShoulder: { x: -0.06, y: 0, z: -2.65 },
+        rightElbow: { x: 0, y: 0, z: -0.46 },
         leftHip: { x: 0, y: 0, z: 0.05 },
         rightHip: { x: 0, y: 0, z: -0.05 },
         showPeaceFingers: false,

@@ -577,7 +577,12 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
                 label={item.label}
                 onClick={() => onUpdate((p) => ({ ...p, hairStyle: item.id }))}
               >
-                <PartThumbnail category="hair" partId={item.id} accentColor={config.hairColor} />
+                <PartThumbnail
+                  category="hair"
+                  partId={item.id}
+                  accentColor={config.hairColor}
+                  secondaryColor={config.hairAccentColor || '#9333EA'}
+                />
               </SelectCard>
             ))}
           </div>
@@ -588,6 +593,15 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
             presets={HAIR_PALETTE}
             onChange={(hex) => onUpdate((p) => ({ ...p, hairColor: hex }))}
           />
+
+          {config.hairStyle === 'twotone_wolf' && (
+            <ColorPickerPanel
+              label="투톤 포인트 색상"
+              value={config.hairAccentColor || '#9333EA'}
+              presets={HAIR_PALETTE}
+              onChange={(hex) => onUpdate((p) => ({ ...p, hairAccentColor: hex }))}
+            />
+          )}
         </div>
       )}
 

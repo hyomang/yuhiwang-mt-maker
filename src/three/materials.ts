@@ -164,7 +164,7 @@ export function createBoardgameBoxTexture(): THREE.CanvasTexture {
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 58px sans-serif';
-  ctx.fillText('YU-HI-WANG', 256, 330);
+  ctx.fillText('YUHI-KING', 256, 330);
   ctx.fillStyle = '#e9d5ff';
   ctx.font = 'bold 34px sans-serif';
   ctx.fillText('BOARD GAME MT', 256, 392);

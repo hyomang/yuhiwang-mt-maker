@@ -213,7 +213,7 @@ export function buildHairGroup(config: CharacterConfig, m: BodyMetrics): THREE.G
   const mainMat = createMatteMaterial(config.hairColor, 0.78, 0.03);
   const darkMat = createMatteMaterial(adjustHex(config.hairColor, -0.06), 0.82, 0.03);
   const lightMat = createMatteMaterial(adjustHex(config.hairColor, 0.06), 0.76, 0.03);
-  const twoToneMat = createMatteMaterial('#9333ea', 0.78, 0.04);
+  const twoToneMat = createMatteMaterial(config.hairAccentColor || '#9333EA', 0.78, 0.04);
 
   const w = m.headW;
   const h = m.headH;
@@ -438,22 +438,22 @@ export function buildHairGroup(config: CharacterConfig, m: BodyMetrics): THREE.G
 
     case 'comma_wave': {
       addCurvedBackDrape(0.28, darkMat);
-      const drop = hasHat ? 0.22 : 0.32;
+      const drop = hasHat ? 0.14 : 0.17;
       for (const side of [-1, 1] as const) {
-        // Curved inward comma bangs meeting cleanly at center part
+        // Curved inward comma bangs sitting cleanly above eyebrows & eyes
         addRibbon(
           [
             [side * w * 0.04, topAnchorY + 0.02, frontZ - 0.04],
-            [side * w * 0.26, topAnchorY - drop * 0.44, frontZ + 0.03],
-            [side * w * 0.1, topAnchorY - drop, frontZ + 0.02],
+            [side * w * 0.3, topAnchorY - drop * 0.48, frontZ + 0.03],
+            [side * w * 0.16, topAnchorY - drop, frontZ + 0.02],
           ],
-          w * 0.28,
-          0.09,
+          w * 0.25,
+          0.08,
           mainMat,
           [side * 0.2, 0.2, 1],
-          1.2,
+          1.18,
         );
-        // Wavy layered side hair
+        // Wavy layered side hair framing cheeks outside the eyes
         addRibbon(
           [
             [side * w * 0.46, h * 0.3, d * 0.14],
@@ -636,25 +636,25 @@ export function buildHairGroup(config: CharacterConfig, m: BodyMetrics): THREE.G
 
     case 'hippie_perm': {
       addCurvedBackDrape(0.45, mainMat, lightMat);
-      // Coiled curly wave strands framing the head
-      const waveCols = [-0.46, -0.32, -0.16, 0.16, 0.32, 0.46];
+      // Coiled curly wave strands framing forehead above eyes + fuller side curls
+      const waveCols = [-0.47, -0.31, -0.15, 0.15, 0.31, 0.47];
       waveCols.forEach((nx, idx) => {
         const side = nx < 0 ? -1 : 1;
         const x = nx * w;
-        const zBase = Math.abs(nx) > 0.38 ? 0.1 : frontZ - 0.02;
-        const drop = Math.abs(nx) > 0.38 ? h * 0.42 : hasHat ? 0.18 : 0.25;
+        const isSide = Math.abs(nx) > 0.38;
+        const zBase = isSide ? 0.1 : frontZ - 0.02;
+        const drop = isSide ? h * 0.48 : hasHat ? 0.12 : 0.145;
         addRibbon(
           [
-            [x * 0.9, topAnchorY - (Math.abs(nx) > 0.38 ? 0.08 : 0), zBase],
-            [x + side * 0.04, topAnchorY - drop * 0.5, zBase + 0.04],
-            [x - side * 0.02, topAnchorY - drop, zBase + 0.01],
-            [x + side * 0.03, topAnchorY - drop * 1.25, zBase + 0.03],
+            [x * 0.9, topAnchorY - (isSide ? 0.06 : 0), zBase],
+            [x + side * 0.04, topAnchorY - drop * 0.52, zBase + 0.035],
+            [x - side * 0.02, topAnchorY - drop, zBase + 0.015],
           ],
-          w * 0.22,
-          0.11,
+          w * 0.21,
+          0.1,
           idx % 2 === 0 ? mainMat : lightMat,
           [side * 0.4, 0.2, 1],
-          1.22,
+          1.2,
         );
       });
       break;
@@ -682,28 +682,28 @@ export function buildHairGroup(config: CharacterConfig, m: BodyMetrics): THREE.G
     case 'twoblock_short':
     default: {
       addCurvedBackDrape(0.1, darkMat);
-      // Swept-over layered textured fringe
-      const drop = hasHat ? 0.17 : 0.25;
+      // Swept-over layered textured fringe kept cleanly above eyes
+      const drop = hasHat ? 0.12 : 0.145;
       addRibbon(
         [
-          [-w * 0.2, topAnchorY + 0.02, frontZ - 0.04],
-          [-w * 0.02, topAnchorY - drop * 0.45, frontZ + 0.03],
-          [w * 0.18, topAnchorY - drop * 0.95, frontZ + 0.01],
+          [-w * 0.22, topAnchorY + 0.02, frontZ - 0.04],
+          [-w * 0.02, topAnchorY - drop * 0.48, frontZ + 0.03],
+          [w * 0.22, topAnchorY - drop * 0.95, frontZ + 0.01],
         ],
-        w * 0.32,
-        0.1,
+        w * 0.3,
+        0.09,
         mainMat,
         [0, 0.2, 1],
-        1.15,
+        1.12,
       );
       addRibbon(
         [
           [-w * 0.36, topAnchorY, frontZ - 0.05],
-          [-w * 0.28, topAnchorY - drop * 0.5, frontZ + 0.02],
-          [-w * 0.1, topAnchorY - drop, frontZ + 0.01],
+          [-w * 0.26, topAnchorY - drop * 0.52, frontZ + 0.02],
+          [-w * 0.08, topAnchorY - drop, frontZ + 0.01],
         ],
-        w * 0.24,
-        0.09,
+        w * 0.22,
+        0.085,
         lightMat,
         [-0.2, 0.2, 1],
       );

@@ -100,6 +100,7 @@ export function generateRandomCharacter(): CharacterConfig {
 
     hairStyle: pick(hairPool).id,
     hairColor: pick(HAIR_PALETTE).hex,
+    hairAccentColor: pick(HAIR_PALETTE).hex,
 
     topStyle: pick(TOP_STYLES).id,
     topColor,
