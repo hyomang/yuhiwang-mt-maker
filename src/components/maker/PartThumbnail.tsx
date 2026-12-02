@@ -1,0 +1,520 @@
+import React from 'react';
+import type { CategoryId } from '../../types/character';
+
+interface PartThumbnailProps {
+  category: CategoryId | 'expression' | 'eye' | 'eyebrow' | 'mouth' | 'blush' | 'freckles' | 'beard';
+  partId: string;
+  accentColor?: string;
+}
+
+export const PartThumbnail: React.FC<PartThumbnailProps> = ({
+  category,
+  partId,
+  accentColor = '#7c3aed',
+}) => {
+  const stroke = '#3b0764';
+
+  if (category === 'body') {
+    const widths: Record<string, number> = { standard: 22, slim: 17, chubby: 28, tall: 20 };
+    const heights: Record<string, number> = { standard: 24, slim: 25, chubby: 23, tall: 29 };
+    const w = widths[partId] || 22;
+    const h = heights[partId] || 24;
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <rect x="22" y="8" width="20" height="17" rx="5" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+        <rect
+          x={32 - w / 2}
+          y={27}
+          width={w}
+          height={h}
+          rx="5"
+          fill="#c4b5fd"
+          stroke={stroke}
+          strokeWidth="2.2"
+        />
+        <rect x={32 - w / 2 - 7} y="28" width="6" height="18" rx="3" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+        <rect x={32 + w / 2 + 1} y="28" width="6" height="18" rx="3" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+      </svg>
+    );
+  }
+
+  if (category === 'expression') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <rect x="12" y="12" width="40" height="40" rx="12" fill="#fde0c8" stroke={stroke} strokeWidth="2.4" />
+        {partId === 'happy' && (
+          <>
+            <path d="M21 29 Q25 24 29 29" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M35 29 Q39 24 43 29" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M24 38 Q32 46 40 38" fill="none" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" />
+          </>
+        )}
+        {partId === 'neutral' && (
+          <>
+            <circle cx="24" cy="29" r="3" fill={stroke} />
+            <circle cx="40" cy="29" r="3" fill={stroke} />
+            <line x1="25" y1="40" x2="39" y2="40" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" />
+          </>
+        )}
+        {partId === 'angry' && (
+          <>
+            <line x1="20" y1="23" x2="29" y2="27" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
+            <line x1="44" y1="23" x2="35" y2="27" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="24" cy="30" r="3" fill={stroke} />
+            <circle cx="40" cy="30" r="3" fill={stroke} />
+            <path d="M25 43 Q32 37 39 43" fill="none" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" />
+          </>
+        )}
+        {partId === 'wink' && (
+          <>
+            <circle cx="24" cy="29" r="3.2" fill={stroke} />
+            <path d="M36 26 L42 29 L36 32" fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M24 39 Q32 45 40 39" fill="none" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" />
+          </>
+        )}
+        {partId === 'surprised' && (
+          <>
+            <circle cx="24" cy="28" r="4" fill="#fff" stroke={stroke} strokeWidth="2.2" />
+            <circle cx="24" cy="28" r="1.8" fill={stroke} />
+            <circle cx="40" cy="28" r="4" fill="#fff" stroke={stroke} strokeWidth="2.2" />
+            <circle cx="40" cy="28" r="1.8" fill={stroke} />
+            <ellipse cx="32" cy="41" rx="4.5" ry="5.5" fill="#f43f5e" stroke={stroke} strokeWidth="2.2" />
+          </>
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'eye') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-10 h-10">
+        <rect x="8" y="16" width="48" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
+        {partId === 'happy_arc' ? (
+          <>
+            <path d="M16 34 Q22 25 28 34" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+            <path d="M36 34 Q42 25 48 34" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <ellipse cx="22" cy="32" rx={partId === 'chic' ? 6.5 : 5.5} ry={partId === 'chic' ? 4 : 6} fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <ellipse cx="42" cy="32" rx={partId === 'chic' ? 6.5 : 5.5} ry={partId === 'chic' ? 4 : 6} fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <circle cx="20.5" cy="30" r="1.6" fill="#fff" />
+            <circle cx="40.5" cy="30" r="1.6" fill="#fff" />
+            {partId === 'sparkle' && (
+              <>
+                <circle cx="24" cy="34" r="1.3" fill="#fef08a" />
+                <circle cx="44" cy="34" r="1.3" fill="#fef08a" />
+              </>
+            )}
+          </>
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'eyebrow') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-10 h-10">
+        <rect x="8" y="16" width="48" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
+        <path
+          d={
+            partId === 'straight'
+              ? 'M14 32 L28 32 M36 32 L50 32'
+              : partId === 'raised'
+                ? 'M14 35 Q21 26 28 30 M36 30 Q43 26 50 35'
+                : partId === 'droopy'
+                  ? 'M14 29 Q21 31 28 35 M36 35 Q43 31 50 29'
+                  : partId === 'arched'
+                    ? 'M14 35 Q21 24 28 35 M36 35 Q43 24 50 35'
+                    : 'M14 33 Q21 29 28 33 M36 33 Q43 29 50 33'
+          }
+          fill="none"
+          stroke={stroke}
+          strokeWidth={partId === 'thick' ? 5 : 3}
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (category === 'mouth') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-10 h-10">
+        <rect x="8" y="16" width="48" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
+        {partId === 'open_smile' ? (
+          <path d="M22 28 L42 28 Q40 42 32 42 Q24 42 22 28 Z" fill="#f43f5e" stroke={stroke} strokeWidth="2.4" />
+        ) : partId === 'cat' ? (
+          <path d="M20 31 Q26 39 32 32 Q38 39 44 31" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+        ) : partId === 'small' ? (
+          <path d="M27 32 Q32 37 37 32" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+        ) : partId === 'flat' ? (
+          <line x1="22" y1="33" x2="42" y2="33" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+        ) : partId === 'pout' ? (
+          <path d="M23 36 Q32 29 41 36" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+        ) : (
+          <path d="M21 30 Q32 40 43 30" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'blush' || category === 'freckles' || category === 'beard') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-10 h-10">
+        <rect x="14" y="12" width="36" height="40" rx="11" fill="#fde0c8" stroke={stroke} strokeWidth="2" />
+        {partId === 'none' && (
+          <line x1="20" y1="44" x2="44" y2="20" stroke="#a855f7" strokeWidth="3" strokeLinecap="round" />
+        )}
+        {category === 'blush' && partId !== 'none' && (
+          <>
+            <ellipse cx="23" cy="35" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.75" />
+            <ellipse cx="41" cy="35" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.75" />
+          </>
+        )}
+        {category === 'freckles' && partId !== 'none' && (
+          <>
+            <circle cx="22" cy="34" r="1.4" fill="#9a633c" />
+            <circle cx="25" cy="36" r="1.4" fill="#9a633c" />
+            <circle cx="39" cy="34" r="1.4" fill="#9a633c" />
+            <circle cx="42" cy="36" r="1.4" fill="#9a633c" />
+            {partId === 'dense' && (
+              <>
+                <circle cx="32" cy="33" r="1.3" fill="#9a633c" />
+                <circle cx="21" cy="38" r="1.3" fill="#9a633c" />
+                <circle cx="43" cy="38" r="1.3" fill="#9a633c" />
+              </>
+            )}
+          </>
+        )}
+        {category === 'beard' && partId !== 'none' && (
+          <>
+            {partId === 'mustache' && <path d="M22 36 Q32 32 42 36 Q32 39 22 36" fill={accentColor} />}
+            {partId === 'stubble' && <rect x="20" y="38" width="24" height="10" rx="4" fill={accentColor} opacity="0.45" />}
+            {partId === 'goatee' && <path d="M25 38 L39 38 L35 50 L29 50 Z" fill={accentColor} />}
+            {partId === 'full' && <path d="M16 33 Q16 52 32 52 Q48 52 48 33 L42 38 Q32 42 22 38 Z" fill={accentColor} />}
+          </>
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'hair') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <rect x="16" y="18" width="32" height="30" rx="9" fill="#fde0c8" stroke={stroke} strokeWidth="2" />
+        {partId === 'none' && (
+          <line x1="18" y1="46" x2="46" y2="18" stroke="#a855f7" strokeWidth="3" strokeLinecap="round" />
+        )}
+        {partId === 'short' && (
+          <path d="M14 28 Q14 10 32 10 Q50 10 50 28 Q42 20 32 23 Q22 20 14 28 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        )}
+        {partId === 'long' && (
+          <>
+            <path d="M12 20 Q12 9 32 9 Q52 9 52 20 L54 54 L44 54 L44 24 Q32 20 20 24 L20 54 L10 54 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'parted' && (
+          <path d="M14 29 Q14 10 32 10 Q50 10 50 29 L44 26 L32 17 L20 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        )}
+        {partId === 'bangs' && (
+          <path d="M14 27 Q14 10 32 10 Q50 10 50 27 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        )}
+        {partId === 'curly' && (
+          <>
+            <circle cx="20" cy="18" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <circle cx="32" cy="14" r="9" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <circle cx="44" cy="18" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+          </>
+        )}
+        {partId === 'bob' && (
+          <path d="M13 20 Q13 9 32 9 Q51 9 51 20 L52 43 L44 43 L44 23 L20 23 L20 43 L12 43 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        )}
+        {partId === 'ponytail' && (
+          <>
+            <path d="M46 18 Q58 20 55 46 Q48 44 47 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M14 26 Q14 10 32 10 Q50 10 50 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'twintails' && (
+          <>
+            <rect x="6" y="22" width="10" height="28" rx="5" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <rect x="48" y="22" width="10" height="28" rx="5" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M14 26 Q14 10 32 10 Q50 10 50 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'bun' && (
+          <>
+            <circle cx="32" cy="10" r="8" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M14 26 Q14 12 32 12 Q50 12 50 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'sport' && (
+          <path d="M15 21 Q16 12 32 12 Q48 12 49 21 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'top') {
+    const isShort = partId === 'tshirt';
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <path
+          d={
+            isShort
+              ? 'M18 14 L8 22 L14 31 L20 26 L20 52 L44 52 L44 26 L50 31 L56 22 L46 14 L38 14 Q32 20 26 14 Z'
+              : 'M18 14 L8 24 L11 46 L18 46 L20 28 L20 52 L44 52 L44 28 L46 46 L53 46 L56 24 L46 14 L38 14 Q32 20 26 14 Z'
+          }
+          fill={accentColor}
+          stroke={stroke}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        {partId === 'club_uniform' && (
+          <circle cx="32" cy="34" r="6" fill="#fde047" stroke={stroke} strokeWidth="1.6" />
+        )}
+        {partId === 'hoodie' && (
+          <rect x="24" y="38" width="16" height="9" rx="3" fill="#fff" opacity="0.35" />
+        )}
+        {partId === 'suit' && (
+          <path d="M27 15 L32 34 L37 15 Z" fill="#f8fafc" stroke={stroke} strokeWidth="1.4" />
+        )}
+        {partId === 'shirt' && (
+          <line x1="32" y1="18" x2="32" y2="51" stroke="#fff" strokeWidth="2" />
+        )}
+        {partId === 'jacket' && (
+          <line x1="32" y1="16" x2="32" y2="52" stroke="#18181b" strokeWidth="2.4" />
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'bottom') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        {partId === 'skirt' ? (
+          <path d="M18 14 L46 14 L52 46 L12 46 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
+        ) : partId === 'shorts' ? (
+          <path d="M18 14 L46 14 L49 36 L35 36 L32 26 L29 36 L15 36 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
+        ) : (
+          <path d="M18 12 L46 12 L48 54 L35 54 L32 28 L29 54 L16 54 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
+        )}
+        {partId === 'trackpants' && (
+          <>
+            <line x1="19" y1="16" x2="18" y2="51" stroke="#fff" strokeWidth="2.5" />
+            <line x1="45" y1="16" x2="46" y2="51" stroke="#fff" strokeWidth="2.5" />
+          </>
+        )}
+        {partId === 'cargo' && (
+          <>
+            <rect x="14" y="28" width="6" height="10" rx="1.5" fill={accentColor} stroke={stroke} strokeWidth="1.6" />
+            <rect x="44" y="28" width="6" height="10" rx="1.5" fill={accentColor} stroke={stroke} strokeWidth="1.6" />
+          </>
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'shoes') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        {partId === 'boots' ? (
+          <path d="M16 14 L32 14 L34 36 L50 38 L50 48 L16 48 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
+        ) : partId === 'slippers' ? (
+          <>
+            <rect x="14" y="38" width="36" height="9" rx="4" fill="#f8fafc" stroke={stroke} strokeWidth="2.2" />
+            <rect x="22" y="30" width="16" height="10" rx="4" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        ) : (
+          <>
+            <path d="M14 26 L28 24 L34 33 L50 35 L50 45 L14 45 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
+            <rect x="13" y="43" width="38" height="5" rx="2" fill="#f8fafc" stroke={stroke} strokeWidth="1.8" />
+          </>
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'accessories') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        {(partId === 'glasses' || partId === 'sunglasses') && (
+          <>
+            <rect x="9" y="24" width="19" height="14" rx="4" fill={partId === 'sunglasses' ? '#18181b' : '#e0f2fe'} stroke={stroke} strokeWidth="2.5" />
+            <rect x="36" y="24" width="19" height="14" rx="4" fill={partId === 'sunglasses' ? '#18181b' : '#e0f2fe'} stroke={stroke} strokeWidth="2.5" />
+            <line x1="28" y1="30" x2="36" y2="30" stroke={stroke} strokeWidth="2.5" />
+          </>
+        )}
+        {partId === 'cap' && (
+          <>
+            <path d="M14 36 Q14 16 32 16 Q48 16 48 36 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+            <path d="M14 36 L56 38 Q56 44 44 43 L14 38 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+          </>
+        )}
+        {partId === 'beanie' && (
+          <>
+            <circle cx="32" cy="14" r="5" fill="#f8fafc" stroke={stroke} strokeWidth="2" />
+            <path d="M14 38 Q14 17 32 17 Q50 17 50 38 Z" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+            <rect x="12" y="34" width="40" height="10" rx="4" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+          </>
+        )}
+        {partId === 'headset' && (
+          <>
+            <path d="M15 36 Q15 14 32 14 Q49 14 49 36" fill="none" stroke={accentColor} strokeWidth="4.5" strokeLinecap="round" />
+            <rect x="10" y="30" width="9" height="17" rx="4" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <rect x="45" y="30" width="9" height="17" rx="4" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'earrings' && (
+          <>
+            <circle cx="21" cy="34" r="7" fill="none" stroke={accentColor} strokeWidth="3.5" />
+            <circle cx="43" cy="34" r="7" fill="none" stroke={accentColor} strokeWidth="3.5" />
+          </>
+        )}
+        {partId === 'necklace' && (
+          <>
+            <path d="M16 18 Q32 40 48 18" fill="none" stroke={accentColor} strokeWidth="3" />
+            <polygon points="32,33 38,42 32,51 26,42" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'ribbon' && (
+          <>
+            <path d="M12 22 L30 32 L12 42 Z" fill={accentColor} stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+            <path d="M52 22 L34 32 L52 42 Z" fill={accentColor} stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="32" cy="32" r="5" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'bag' && (
+          <>
+            <path d="M20 14 L46 38" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+            <rect x="18" y="26" width="28" height="24" rx="5" fill={accentColor} stroke={stroke} strokeWidth="2.2" />
+            <path d="M18 33 L46 33" stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'headband' && (
+          <path d="M14 40 Q16 16 32 16 Q48 16 50 40" fill="none" stroke={accentColor} strokeWidth="6" strokeLinecap="round" />
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'prop') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        {partId === 'none' && (
+          <>
+            <circle cx="32" cy="32" r="18" fill="none" stroke="#c4b5fd" strokeWidth="3" />
+            <line x1="20" y1="44" x2="44" y2="20" stroke="#a855f7" strokeWidth="3.5" strokeLinecap="round" />
+          </>
+        )}
+        {partId === 'dice' && (
+          <>
+            <rect x="15" y="15" width="34" height="34" rx="7" fill="#fff" stroke={stroke} strokeWidth="2.4" />
+            <circle cx="24" cy="24" r="2.8" fill="#7c3aed" />
+            <circle cx="40" cy="24" r="2.8" fill="#7c3aed" />
+            <circle cx="32" cy="32" r="2.8" fill="#7c3aed" />
+            <circle cx="24" cy="40" r="2.8" fill="#7c3aed" />
+            <circle cx="40" cy="40" r="2.8" fill="#7c3aed" />
+          </>
+        )}
+        {partId === 'cards' && (
+          <>
+            <rect x="16" y="16" width="20" height="30" rx="3" fill="#fff" stroke={stroke} strokeWidth="2" transform="rotate(-10 26 31)" />
+            <rect x="28" y="16" width="20" height="30" rx="3" fill="#fff" stroke={stroke} strokeWidth="2" transform="rotate(10 38 31)" />
+            <text x="38" y="36" textAnchor="middle" fontSize="14" fill="#e11d48">♥</text>
+          </>
+        )}
+        {partId === 'boardgame_box' && (
+          <>
+            <rect x="14" y="14" width="36" height="36" rx="5" fill="#7c3aed" stroke={stroke} strokeWidth="2.2" />
+            <rect x="20" y="20" width="24" height="24" rx="3" fill="#fde047" />
+            <text x="32" y="37" textAnchor="middle" fontSize="14" fontWeight="bold" fill="#4c1d95">★</text>
+          </>
+        )}
+        {partId === 'chess_piece' && (
+          <path d="M32 11 L32 19 M28 15 L36 15 M24 22 L40 22 L36 39 L43 49 L21 49 L28 39 Z" fill="#f5f3ff" stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+        )}
+        {partId === 'controller' && (
+          <>
+            <rect x="12" y="22" width="40" height="20" rx="8" fill="#1e1b4b" stroke={stroke} strokeWidth="2" />
+            <circle cx="22" cy="32" r="3.5" fill="#a855f7" />
+            <circle cx="41" cy="29" r="2.2" fill="#22c55e" />
+            <circle cx="45" cy="33" r="2.2" fill="#ef4444" />
+          </>
+        )}
+        {partId === 'drink' && (
+          <>
+            <line x1="36" y1="10" x2="33" y2="22" stroke="#f43f5e" strokeWidth="3" strokeLinecap="round" />
+            <path d="M21 22 L43 22 L39 50 L25 50 Z" fill="#c084fc" stroke={stroke} strokeWidth="2.2" />
+          </>
+        )}
+        {partId === 'coffee' && (
+          <>
+            <rect x="20" y="18" width="24" height="6" rx="2" fill="#27272a" />
+            <path d="M22 24 L42 24 L39 50 L25 50 Z" fill="#f8fafc" stroke={stroke} strokeWidth="2" />
+            <rect x="23.5" y="32" width="17" height="9" fill="#b45309" />
+          </>
+        )}
+        {partId === 'book' && (
+          <>
+            <rect x="17" y="13" width="30" height="38" rx="4" fill="#7c3aed" stroke={stroke} strokeWidth="2.2" />
+            <rect x="24" y="20" width="16" height="12" rx="2" fill="#fbbf24" />
+          </>
+        )}
+      </svg>
+    );
+  }
+
+  // pose
+  return (
+    <svg viewBox="0 0 64 64" className="w-11 h-11">
+      <circle cx="32" cy="15" r="6" fill="#fde0c8" stroke={stroke} strokeWidth="2" />
+      <rect x="26" y="23" width="12" height="16" rx="3" fill={accentColor} stroke={stroke} strokeWidth="2" />
+      <line x1="29" y1="39" x2="27" y2="53" stroke={stroke} strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="35" y1="39" x2="37" y2="53" stroke={stroke} strokeWidth="3.5" strokeLinecap="round" />
+      {partId === 'idle' && (
+        <>
+          <line x1="25" y1="25" x2="21" y2="39" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <line x1="39" y1="25" x2="43" y2="39" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+        </>
+      )}
+      {partId === 'peace' && (
+        <>
+          <line x1="25" y1="25" x2="20" y2="38" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <path d="M39 25 L47 20 L45 13" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+      {partId === 'wave' && (
+        <>
+          <line x1="25" y1="25" x2="20" y2="38" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <path d="M39 25 L49 12" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+        </>
+      )}
+      {partId === 'arms_crossed' && (
+        <>
+          <path d="M25 26 L38 33" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M39 26 L26 33" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" />
+        </>
+      )}
+      {partId === 'cheer' && (
+        <>
+          <line x1="25" y1="25" x2="15" y2="11" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <line x1="39" y1="25" x2="49" y2="11" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+        </>
+      )}
+      {partId === 'hold_prop' && (
+        <>
+          <path d="M25 25 L16 29 L16 20" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="16" cy="17" r="3.5" fill="#fbbf24" stroke={stroke} strokeWidth="1.5" />
+          <line x1="39" y1="25" x2="43" y2="38" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+        </>
+      )}
+      {partId === 'hands_on_hips' && (
+        <>
+          <path d="M25 25 L18 32 L25 38" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M39 25 L46 32 L39 38" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+    </svg>
+  );
+};

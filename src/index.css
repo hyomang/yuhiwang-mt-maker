@@ -1,0 +1,41 @@
+@import "tailwindcss" source("../src");
+@source "../index.html";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+}
+
+.checkerboard-bg {
+  background-color: #faf5ff;
+  background-image:
+    linear-gradient(45deg, #ede9fe 25%, transparent 25%),
+    linear-gradient(-45deg, #ede9fe 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ede9fe 75%),
+    linear-gradient(-45deg, transparent 75%, #ede9fe 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Custom sleek purple scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8b4fe;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
