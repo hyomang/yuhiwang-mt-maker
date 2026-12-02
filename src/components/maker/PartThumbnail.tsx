@@ -2,7 +2,16 @@ import React from 'react';
 import type { CategoryId } from '../../types/character';
 
 interface PartThumbnailProps {
-  category: CategoryId | 'expression' | 'eye' | 'eyebrow' | 'mouth' | 'blush' | 'freckles' | 'beard';
+  category:
+    | CategoryId
+    | 'expression'
+    | 'eye'
+    | 'eyebrow'
+    | 'nose'
+    | 'mouth'
+    | 'blush'
+    | 'freckles'
+    | 'beard';
   partId: string;
   accentColor?: string;
 }
@@ -86,24 +95,65 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
   }
 
   if (category === 'eye') {
+    const bold = '#111111';
     return (
-      <svg viewBox="0 0 64 64" className="w-10 h-10">
-        <rect x="8" y="16" width="48" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
-        {partId === 'happy_arc' ? (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <rect x="6" y="16" width="52" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
+        {partId === 'playful_x' ? (
           <>
-            <path d="M16 34 Q22 25 28 34" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
-            <path d="M36 34 Q42 25 48 34" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round" />
+            <path d="M16 25 L26 37 M26 25 L16 37" stroke={bold} strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M38 25 L48 37 M48 25 L38 37" stroke={bold} strokeWidth="3.5" strokeLinecap="round" />
+          </>
+        ) : partId === 'dizzy' ? (
+          <>
+            <circle cx="21" cy="32" r="7.5" fill="none" stroke={bold} strokeWidth="2.4" />
+            <circle cx="21" cy="32" r="3.2" fill="none" stroke={bold} strokeWidth="2.2" />
+            <circle cx="43" cy="32" r="7.5" fill="none" stroke={bold} strokeWidth="2.4" />
+            <circle cx="43" cy="32" r="3.2" fill="none" stroke={bold} strokeWidth="2.2" />
+          </>
+        ) : partId === 'wink_eye' ? (
+          <>
+            <ellipse cx="21" cy="32" rx="7" ry="8" fill="#fff" stroke={bold} strokeWidth="2.4" />
+            <circle cx="21" cy="32" r="4.5" fill={accentColor} />
+            <circle cx="19.5" cy="30" r="1.6" fill="#fff" />
+            <path d="M37 27 L46 32 L37 37" fill="none" stroke={bold} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </>
+        ) : partId === 'chic_half' || partId === 'sleepy' ? (
+          <>
+            <path d="M13 30 Q21 31 29 30 L28 38 Q21 40 14 38 Z" fill="#fff" stroke={bold} strokeWidth="2.2" />
+            <circle cx="21" cy="34" r="3.5" fill={accentColor} />
+            <line x1="12" y1="29" x2="30" y2="30" stroke={bold} strokeWidth="3.4" strokeLinecap="round" />
+            <path d="M35 30 Q43 31 51 30 L50 38 Q43 40 36 38 Z" fill="#fff" stroke={bold} strokeWidth="2.2" />
+            <circle cx="43" cy="34" r="3.5" fill={accentColor} />
+            <line x1="34" y1="30" x2="52" y2="29" stroke={bold} strokeWidth="3.4" strokeLinecap="round" />
+          </>
+        ) : partId === 'sharp_cat' || partId === 'hero' ? (
+          <>
+            <path d="M13 30 L29 24 L27 38 Q20 40 14 36 Z" fill="#fff" stroke={bold} strokeWidth="2.4" strokeLinejoin="round" />
+            <circle cx="21" cy="32" r="4" fill={accentColor} />
+            <path d="M51 30 L35 24 L37 38 Q44 40 50 36 Z" fill="#fff" stroke={bold} strokeWidth="2.4" strokeLinejoin="round" />
+            <circle cx="43" cy="32" r="4" fill={accentColor} />
           </>
         ) : (
           <>
-            <ellipse cx="22" cy="32" rx={partId === 'chic' ? 6.5 : 5.5} ry={partId === 'chic' ? 4 : 6} fill={accentColor} stroke={stroke} strokeWidth="2" />
-            <ellipse cx="42" cy="32" rx={partId === 'chic' ? 6.5 : 5.5} ry={partId === 'chic' ? 4 : 6} fill={accentColor} stroke={stroke} strokeWidth="2" />
-            <circle cx="20.5" cy="30" r="1.6" fill="#fff" />
-            <circle cx="40.5" cy="30" r="1.6" fill="#fff" />
-            {partId === 'sparkle' && (
+            <ellipse cx="21" cy="32" rx="7.5" ry="8.5" fill="#fff" stroke={bold} strokeWidth="2.4" />
+            <circle cx={partId === 'side_glance' ? 18.5 : 21} cy="32" r="5" fill={accentColor} />
+            <ellipse cx="43" cy="32" rx="7.5" ry="8.5" fill="#fff" stroke={bold} strokeWidth="2.4" />
+            <circle cx={partId === 'side_glance' ? 40.5 : 43} cy="32" r="5" fill={accentColor} />
+            {partId === 'heart_eye' ? (
               <>
-                <circle cx="24" cy="34" r="1.3" fill="#fef08a" />
-                <circle cx="44" cy="34" r="1.3" fill="#fef08a" />
+                <circle cx="21" cy="32" r="2.2" fill="#f472b6" />
+                <circle cx="43" cy="32" r="2.2" fill="#f472b6" />
+              </>
+            ) : partId === 'star_sparkle' ? (
+              <>
+                <circle cx="21" cy="32" r="2" fill="#fff" />
+                <circle cx="43" cy="32" r="2" fill="#fff" />
+              </>
+            ) : (
+              <>
+                <circle cx="19" cy="29.5" r="2" fill="#fff" />
+                <circle cx="41" cy="29.5" r="2" fill="#fff" />
               </>
             )}
           </>
@@ -113,46 +163,110 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
   }
 
   if (category === 'eyebrow') {
+    const bold = '#111111';
+    const paths: Record<string, string> = {
+      thick_straight: 'M12 32 L28 31 M36 31 L52 32',
+      smirk_asym: 'M12 34 Q20 26 28 32 M36 34 Q44 32 52 30',
+      frown_v: 'M12 28 L28 35 M52 28 L36 35',
+      bold_arch: 'M12 35 Q20 24 28 35 M36 35 Q44 24 52 35',
+      droopy_soft: 'M12 35 Q20 32 28 28 M36 28 Q44 32 52 35',
+      surprised_high: 'M13 33 Q20 21 27 33 M37 33 Q44 21 51 33',
+      relaxed_curve: 'M13 34 Q20 28 28 34 M36 34 Q44 28 51 34',
+      sharp_angle: 'M12 34 L22 27 L28 33 M52 34 L42 27 L36 33',
+      wavy_playful: 'M12 33 Q17 26 21 32 Q25 38 29 30 M35 30 Q39 38 43 32 Q47 26 52 33',
+      mini_dot: 'M16 32 L25 32 M39 32 L48 32',
+    };
     return (
-      <svg viewBox="0 0 64 64" className="w-10 h-10">
-        <rect x="8" y="16" width="48" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <rect x="6" y="16" width="52" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
         <path
-          d={
-            partId === 'straight'
-              ? 'M14 32 L28 32 M36 32 L50 32'
-              : partId === 'raised'
-                ? 'M14 35 Q21 26 28 30 M36 30 Q43 26 50 35'
-                : partId === 'droopy'
-                  ? 'M14 29 Q21 31 28 35 M36 35 Q43 31 50 29'
-                  : partId === 'arched'
-                    ? 'M14 35 Q21 24 28 35 M36 35 Q43 24 50 35'
-                    : 'M14 33 Q21 29 28 33 M36 33 Q43 29 50 33'
-          }
+          d={paths[partId] || paths.relaxed_curve}
           fill="none"
-          stroke={stroke}
-          strokeWidth={partId === 'thick' ? 5 : 3}
+          stroke={bold}
+          strokeWidth={partId === 'thick_straight' ? 4.8 : 3.6}
           strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
     );
   }
 
-  if (category === 'mouth') {
+  if (category === 'nose') {
     return (
       <svg viewBox="0 0 64 64" className="w-10 h-10">
-        <rect x="8" y="16" width="48" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
-        {partId === 'open_smile' ? (
-          <path d="M22 28 L42 28 Q40 42 32 42 Q24 42 22 28 Z" fill="#f43f5e" stroke={stroke} strokeWidth="2.4" />
-        ) : partId === 'cat' ? (
-          <path d="M20 31 Q26 39 32 32 Q38 39 44 31" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
-        ) : partId === 'small' ? (
-          <path d="M27 32 Q32 37 37 32" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
-        ) : partId === 'flat' ? (
-          <line x1="22" y1="33" x2="42" y2="33" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
-        ) : partId === 'pout' ? (
-          <path d="M23 36 Q32 29 41 36" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
-        ) : (
-          <path d="M21 30 Q32 40 43 30" fill="none" stroke={stroke} strokeWidth="2.8" strokeLinecap="round" />
+        <rect x="14" y="14" width="36" height="36" rx="10" fill="#fde0c8" stroke={stroke} strokeWidth="2" />
+        {partId === 'none' && (
+          <line x1="20" y1="44" x2="44" y2="20" stroke="#a855f7" strokeWidth="3" strokeLinecap="round" />
+        )}
+        {partId === 'shadow' && <ellipse cx="32" cy="34" rx="5" ry="3" fill="#d9a07b" />}
+        {partId === 'triangle' && (
+          <polygon points="32,23 39,38 32,41 25,38" fill="#eab38f" stroke="#111" strokeWidth="2.2" strokeLinejoin="round" />
+        )}
+        {partId === 'round' && (
+          <ellipse cx="32" cy="34" rx="8" ry="5.5" fill="#eab38f" stroke="#111" strokeWidth="2.2" />
+        )}
+      </svg>
+    );
+  }
+
+  if (category === 'mouth') {
+    const bold = '#111111';
+    return (
+      <svg viewBox="0 0 64 64" className="w-11 h-11">
+        <rect x="6" y="16" width="52" height="32" rx="10" fill="#fff7ed" stroke="#e9d5ff" strokeWidth="2" />
+        {partId === 'smirk' && (
+          <path d="M18 35 Q36 40 46 27" fill="none" stroke={bold} strokeWidth="3.2" strokeLinecap="round" />
+        )}
+        {partId === 'fang_grin' && (
+          <>
+            <path d="M15 27 Q32 32 49 27 Q45 43 32 43 Q19 43 15 27 Z" fill="#fff" stroke={bold} strokeWidth="2.4" strokeLinejoin="round" />
+            <polygon points="39,28 44,27 42,35" fill="#fff" stroke={bold} strokeWidth="1.6" />
+          </>
+        )}
+        {partId === 'cat_w' && (
+          <path d="M17 31 Q24 40 32 31 Q40 40 47 31" fill="none" stroke={bold} strokeWidth="3.2" strokeLinecap="round" />
+        )}
+        {partId === 'tongue_out' && (
+          <>
+            <path d="M18 26 Q32 30 46 26 Q42 39 32 39 Q22 39 18 26 Z" fill="#3b0764" stroke={bold} strokeWidth="2.2" />
+            <path d="M26 33 Q32 47 38 33 Z" fill="#ff6b9d" stroke={bold} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'cool_flat' && (
+          <path d="M19 33 Q34 34 45 30" fill="none" stroke={bold} strokeWidth="3.2" strokeLinecap="round" />
+        )}
+        {partId === 'surprised_o' && (
+          <ellipse cx="32" cy="33" rx="7" ry="9" fill="#4c0519" stroke={bold} strokeWidth="2.4" />
+        )}
+        {partId === 'bubblegum' && (
+          <>
+            <path d="M21 33 Q28 37 35 33" fill="none" stroke={bold} strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="40" cy="33" r="10" fill="#f472b6" stroke={bold} strokeWidth="2.2" />
+            <circle cx="37" cy="29" r="2.5" fill="#fff" opacity="0.7" />
+          </>
+        )}
+        {partId === 'lollipop' && (
+          <>
+            <path d="M19 30 Q32 38 45 30" fill="none" stroke={bold} strokeWidth="2.6" strokeLinecap="round" />
+            <line x1="27" y1="33" x2="14" y2="45" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
+            <line x1="27" y1="33" x2="14" y2="45" stroke={bold} strokeWidth="1.2" strokeLinecap="round" />
+            <circle cx="27" cy="32" r="6" fill="#ec4899" stroke={bold} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'pout_triangle' && (
+          <polygon points="32,27 38,39 26,39" fill="#be123c" stroke={bold} strokeWidth="2.2" strokeLinejoin="round" />
+        )}
+        {partId === 'wide_d' && (
+          <>
+            <path d="M17 26 Q32 29 47 26 Q44 43 32 43 Q20 43 17 26 Z" fill="#4c0519" stroke={bold} strokeWidth="2.4" />
+            <path d="M20 27 L44 27 L42 32 L22 32 Z" fill="#fff" />
+          </>
+        )}
+        {partId === 'wavy_nervous' && (
+          <path d="M18 33 Q25 27 32 32 Q39 27 46 33 Q39 40 32 39 Q25 40 18 33 Z" fill="#7f1d1d" stroke={bold} strokeWidth="2.2" />
+        )}
+        {partId === 'cheeky_o' && (
+          <path d="M26 30 Q32 42 38 30 Z" fill="#fb7185" stroke={bold} strokeWidth="2.2" strokeLinejoin="round" />
         )}
       </svg>
     );
@@ -205,51 +319,67 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
         {partId === 'none' && (
           <line x1="18" y1="46" x2="46" y2="18" stroke="#a855f7" strokeWidth="3" strokeLinecap="round" />
         )}
-        {partId === 'short' && (
-          <path d="M14 28 Q14 10 32 10 Q50 10 50 28 Q42 20 32 23 Q22 20 14 28 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        {partId === 'see_through_long' && (
+          <path d="M12 20 Q12 9 32 9 Q52 9 52 20 L54 55 L44 55 L44 25 Q32 21 20 25 L20 55 L10 55 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
         )}
-        {partId === 'long' && (
+        {partId === 'pukka_buns' && (
           <>
-            <path d="M12 20 Q12 9 32 9 Q52 9 52 20 L54 54 L44 54 L44 24 Q32 20 20 24 L20 54 L10 54 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <circle cx="17" cy="14" r="8" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <circle cx="47" cy="14" r="8" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M14 27 Q14 11 32 11 Q50 11 50 27 L44 24 L32 17 L20 24 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
           </>
         )}
-        {partId === 'parted' && (
-          <path d="M14 29 Q14 10 32 10 Q50 10 50 29 L44 26 L32 17 L20 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        {partId === 'layered_bob' && (
+          <path d="M12 20 Q12 9 32 9 Q52 9 52 20 L54 44 L45 45 L44 24 L32 18 L20 24 L19 45 L10 44 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
         )}
-        {partId === 'bangs' && (
-          <path d="M14 27 Q14 10 32 10 Q50 10 50 27 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
-        )}
-        {partId === 'curly' && (
+        {partId === 'ribbon_halfup' && (
           <>
-            <circle cx="20" cy="18" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
-            <circle cx="32" cy="14" r="9" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
-            <circle cx="44" cy="18" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <path d="M12 22 Q12 10 32 10 Q52 10 52 22 L53 53 L43 53 L43 26 L21 26 L21 53 L11 53 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M24 10 L32 14 L40 10 L32 16 Z" fill="#fef3c7" stroke={stroke} strokeWidth="1.6" />
           </>
         )}
-        {partId === 'bob' && (
-          <path d="M13 20 Q13 9 32 9 Q51 9 51 20 L52 43 L44 43 L44 23 L20 23 L20 43 L12 43 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        {partId === 'comma_wave' && (
+          <path d="M13 30 Q13 10 32 10 Q51 10 51 30 L45 26 Q38 19 32 17 Q26 19 19 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
         )}
-        {partId === 'ponytail' && (
+        {partId === 'twotone_wolf' && (
           <>
-            <path d="M46 18 Q58 20 55 46 Q48 44 47 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M14 44 L11 54 L20 50 L20 34 L44 34 L44 50 L53 54 L50 44 Z" fill="#9333ea" stroke={stroke} strokeWidth="1.6" />
+            <path d="M12 26 L18 11 L26 14 L32 8 L38 14 L46 11 L52 26 L44 24 L32 18 L20 24 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
+        )}
+        {partId === 'starpin_twintails' && (
+          <>
+            <path d="M6 25 L16 25 L14 52 L6 48 Z M48 25 L58 25 L58 48 L50 52 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
             <path d="M14 26 Q14 10 32 10 Q50 10 50 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <circle cx="20" cy="21" r="2.6" fill="#fbcfe8" />
+            <circle cx="44" cy="21" r="2.6" fill="#fde68a" />
           </>
         )}
-        {partId === 'twintails' && (
+        {partId === 'spiky_hero' && (
+          <path d="M10 27 L16 14 L22 17 L28 7 L34 15 L44 8 L48 18 L54 25 L45 26 L32 21 L19 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+        )}
+        {partId === 'high_ponytail' && (
           <>
-            <rect x="6" y="22" width="10" height="28" rx="5" fill={accentColor} stroke={stroke} strokeWidth="2" />
-            <rect x="48" y="22" width="10" height="28" rx="5" fill={accentColor} stroke={stroke} strokeWidth="2" />
-            <path d="M14 26 Q14 10 32 10 Q50 10 50 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M44 12 Q58 14 56 46 Q49 44 46 24 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <path d="M14 26 Q14 10 32 10 Q50 10 50 26 L43 23 L32 17 L21 23 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
           </>
         )}
-        {partId === 'bun' && (
+        {partId === 'hippie_perm' && (
           <>
-            <circle cx="32" cy="10" r="8" fill={accentColor} stroke={stroke} strokeWidth="2" />
-            <path d="M14 26 Q14 12 32 12 Q50 12 50 26 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+            <circle cx="15" cy="24" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <circle cx="49" cy="24" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <circle cx="21" cy="15" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <circle cx="32" cy="13" r="9" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
+            <circle cx="43" cy="15" r="8" fill={accentColor} stroke={stroke} strokeWidth="1.8" />
           </>
         )}
-        {partId === 'sport' && (
-          <path d="M15 21 Q16 12 32 12 Q48 12 49 21 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        {partId === 'hush_cut' && (
+          <path d="M13 24 Q13 10 32 10 Q51 10 51 24 L53 49 L45 52 L44 26 L20 26 L19 52 L11 49 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+        )}
+        {partId === 'twoblock_short' && (
+          <>
+            <path d="M14 27 Q15 10 34 10 Q50 11 49 26 L42 22 L28 24 Z" fill={accentColor} stroke={stroke} strokeWidth="2" />
+          </>
         )}
       </svg>
     );

@@ -18,6 +18,7 @@ import {
   FRECKLES_OPTIONS,
   HAIR_STYLES,
   MOUTH_SHAPES,
+  NOSE_SHAPES,
   POSE_OPTIONS,
   PROP_OPTIONS,
   SHOE_STYLES,
@@ -68,7 +69,7 @@ export function generateRandomCharacter(): CharacterConfig {
   const pose = prop !== 'none' && Math.random() > 0.6 ? 'hold_prop' : pick(POSE_OPTIONS).id;
 
   return {
-    version: 1,
+    version: 2,
     skinColor,
     bodyType: pick(BODY_TYPES).id,
     syncFaceHandColor: true,
@@ -79,6 +80,7 @@ export function generateRandomCharacter(): CharacterConfig {
     eyeColor: pick(EYE_PALETTE).hex,
     eyebrowShape: pick(EYEBROW_SHAPES).id,
     mouthShape: pick(MOUTH_SHAPES).id,
+    noseShape: pick(NOSE_SHAPES).id,
     expression: pick(EXPRESSIONS).id,
     blush: pick(BLUSH_OPTIONS).id,
     freckles: Math.random() > 0.75 ? pick(FRECKLES_OPTIONS).id : 'none',

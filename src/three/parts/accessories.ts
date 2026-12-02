@@ -39,18 +39,18 @@ export function buildAccessories(config: CharacterConfig, m: BodyMetrics): Acces
         });
 
         const zFront = m.headD / 2 + 0.036;
-        const eyeY = 0.025;
-        const eyeX = m.headW * 0.22;
+        const eyeY = 0.015;
+        const eyeX = m.headW * 0.235;
 
         for (const side of [-1, 1] as const) {
           // Outer frame ring
-          const ring = new THREE.Mesh(createRoundedBox(0.21, 0.16, 0.026, 0.035), frameMat);
+          const ring = new THREE.Mesh(createRoundedBox(0.24, 0.19, 0.026, 0.04), frameMat);
           ring.position.set(side * eyeX, eyeY, zFront);
           ring.castShadow = true;
           g.add(ring);
 
           // Inner clear lens
-          const lens = new THREE.Mesh(createRoundedBox(0.165, 0.115, 0.03, 0.02), lensMat);
+          const lens = new THREE.Mesh(createRoundedBox(0.195, 0.145, 0.03, 0.025), lensMat);
           lens.position.set(side * eyeX, eyeY, zFront + 0.002);
           g.add(lens);
 
@@ -306,7 +306,7 @@ export function buildAccessories(config: CharacterConfig, m: BodyMetrics): Acces
 
         // Diagonal strap across front & back
         const strap = new THREE.Mesh(
-          createRoundedBox(0.065, m.torsoH * 1.15, m.torsoD + 0.07, 0.02),
+          createRoundedBox(0.065, m.torsoH * 1.15, m.torsoD + 0.11, 0.02),
           flapMat,
         );
         strap.position.set(0, m.torsoCenterY - 0.03, 0);

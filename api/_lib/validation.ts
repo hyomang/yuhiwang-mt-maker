@@ -3,15 +3,83 @@ import type { CharacterConfig } from '../../src/types/character';
 const HEX_COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
 
 const BODY_TYPES = new Set(['standard', 'slim', 'chubby', 'tall']);
-const EYE_SHAPES = new Set(['round', 'happy_arc', 'sparkle', 'chic', 'cat', 'gentle']);
-const EYEBROW_SHAPES = new Set(['normal', 'straight', 'raised', 'droopy', 'thick', 'arched']);
-const MOUTH_SHAPES = new Set(['smile', 'open_smile', 'cat', 'small', 'flat', 'pout']);
+const EYE_SHAPES = new Set([
+  'big_sparkle',
+  'chic_half',
+  'sharp_cat',
+  'star_sparkle',
+  'wink_eye',
+  'sleepy',
+  'heart_eye',
+  'side_glance',
+  'dizzy',
+  'puppy',
+  'hero',
+  'playful_x',
+  'round',
+  'happy_arc',
+  'sparkle',
+  'chic',
+  'cat',
+  'gentle',
+]);
+const EYEBROW_SHAPES = new Set([
+  'thick_straight',
+  'smirk_asym',
+  'frown_v',
+  'bold_arch',
+  'droopy_soft',
+  'surprised_high',
+  'relaxed_curve',
+  'sharp_angle',
+  'wavy_playful',
+  'mini_dot',
+  'normal',
+  'straight',
+  'raised',
+  'droopy',
+  'thick',
+  'arched',
+]);
+const MOUTH_SHAPES = new Set([
+  'smirk',
+  'fang_grin',
+  'cat_w',
+  'tongue_out',
+  'cool_flat',
+  'surprised_o',
+  'bubblegum',
+  'lollipop',
+  'pout_triangle',
+  'wide_d',
+  'wavy_nervous',
+  'cheeky_o',
+  'smile',
+  'open_smile',
+  'cat',
+  'small',
+  'flat',
+  'pout',
+]);
+const NOSE_SHAPES = new Set(['none', 'triangle', 'round', 'shadow']);
 const EXPRESSIONS = new Set(['happy', 'neutral', 'angry', 'wink', 'surprised']);
 const BLUSH_STYLES = new Set(['none', 'soft', 'oval', 'vivid']);
 const FRECKLES_STYLES = new Set(['none', 'light', 'dense']);
 const BEARD_STYLES = new Set(['none', 'stubble', 'mustache', 'goatee', 'full']);
 const HAIR_STYLES = new Set([
   'none',
+  'see_through_long',
+  'pukka_buns',
+  'layered_bob',
+  'ribbon_halfup',
+  'comma_wave',
+  'twotone_wolf',
+  'starpin_twintails',
+  'spiky_hero',
+  'high_ponytail',
+  'hippie_perm',
+  'hush_cut',
+  'twoblock_short',
   'short',
   'long',
   'parted',
@@ -132,6 +200,10 @@ export function validateCharacterConfig(
     ['prop', PROP_IDS],
     ['pose', POSE_IDS],
   ];
+
+  if (c.noseShape !== undefined && (typeof c.noseShape !== 'string' || !NOSE_SHAPES.has(c.noseShape))) {
+    return { ok: false, error: '유효하지 않은 파츠 값입니다: noseShape' };
+  }
 
   for (const [key, allowed] of enumChecks) {
     if (typeof c[key] !== 'string' || !allowed.has(c[key] as string)) {

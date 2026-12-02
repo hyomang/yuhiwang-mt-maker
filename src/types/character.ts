@@ -11,9 +11,69 @@ export type CategoryId =
 
 export type BodyType = 'standard' | 'slim' | 'chubby' | 'tall';
 
-export type EyeShape = 'round' | 'happy_arc' | 'sparkle' | 'chic' | 'cat' | 'gentle';
-export type EyebrowShape = 'normal' | 'straight' | 'raised' | 'droopy' | 'thick' | 'arched';
-export type MouthShape = 'smile' | 'open_smile' | 'cat' | 'small' | 'flat' | 'pout';
+export type EyeShape =
+  | 'big_sparkle'
+  | 'chic_half'
+  | 'sharp_cat'
+  | 'star_sparkle'
+  | 'wink_eye'
+  | 'sleepy'
+  | 'heart_eye'
+  | 'side_glance'
+  | 'dizzy'
+  | 'puppy'
+  | 'hero'
+  | 'playful_x'
+  // Legacy aliases kept for backward compatibility
+  | 'round'
+  | 'happy_arc'
+  | 'sparkle'
+  | 'chic'
+  | 'cat'
+  | 'gentle';
+
+export type EyebrowShape =
+  | 'thick_straight'
+  | 'smirk_asym'
+  | 'frown_v'
+  | 'bold_arch'
+  | 'droopy_soft'
+  | 'surprised_high'
+  | 'relaxed_curve'
+  | 'sharp_angle'
+  | 'wavy_playful'
+  | 'mini_dot'
+  // Legacy aliases
+  | 'normal'
+  | 'straight'
+  | 'raised'
+  | 'droopy'
+  | 'thick'
+  | 'arched';
+
+export type MouthShape =
+  | 'smirk'
+  | 'fang_grin'
+  | 'cat_w'
+  | 'tongue_out'
+  | 'cool_flat'
+  | 'surprised_o'
+  | 'bubblegum'
+  | 'lollipop'
+  | 'pout_triangle'
+  | 'wide_d'
+  | 'wavy_nervous'
+  | 'cheeky_o'
+  // Legacy aliases
+  | 'smile'
+  | 'open_smile'
+  | 'cat'
+  | 'small'
+  | 'flat'
+  | 'pout';
+
+export type NoseShape = 'none' | 'triangle' | 'round' | 'shadow';
+
 export type ExpressionType = 'happy' | 'neutral' | 'angry' | 'wink' | 'surprised';
 export type BlushStyle = 'none' | 'soft' | 'oval' | 'vivid';
 export type FrecklesStyle = 'none' | 'light' | 'dense';
@@ -21,6 +81,19 @@ export type BeardStyle = 'none' | 'stubble' | 'mustache' | 'goatee' | 'full';
 
 export type HairStyle =
   | 'none'
+  | 'see_through_long'
+  | 'pukka_buns'
+  | 'layered_bob'
+  | 'ribbon_halfup'
+  | 'comma_wave'
+  | 'twotone_wolf'
+  | 'starpin_twintails'
+  | 'spiky_hero'
+  | 'high_ponytail'
+  | 'hippie_perm'
+  | 'hush_cut'
+  | 'twoblock_short'
+  // Legacy aliases
   | 'short'
   | 'long'
   | 'parted'
@@ -99,6 +172,7 @@ export interface CharacterConfig {
   eyeColor: string;
   eyebrowShape: EyebrowShape;
   mouthShape: MouthShape;
+  noseShape: NoseShape;
   expression: ExpressionType;
   blush: BlushStyle;
   freckles: FrecklesStyle;
@@ -146,23 +220,24 @@ export const DEFAULT_ACCESSORY_COLORS: Record<AccessoryId, string> = {
 };
 
 export const DEFAULT_CHARACTER_CONFIG: CharacterConfig = {
-  version: 1,
+  version: 2,
   skinColor: '#FDE0C8',
   bodyType: 'standard',
   syncFaceHandColor: true,
   faceColor: '#FDE0C8',
   handColor: '#FDE0C8',
 
-  eyeShape: 'round',
-  eyeColor: '#2E1F47',
-  eyebrowShape: 'normal',
-  mouthShape: 'smile',
+  eyeShape: 'big_sparkle',
+  eyeColor: '#7C3AED',
+  eyebrowShape: 'relaxed_curve',
+  mouthShape: 'wide_d',
+  noseShape: 'shadow',
   expression: 'happy',
   blush: 'soft',
   freckles: 'none',
   beard: 'none',
 
-  hairStyle: 'parted',
+  hairStyle: 'comma_wave',
   hairColor: '#2D2238',
 
   topStyle: 'club_uniform',

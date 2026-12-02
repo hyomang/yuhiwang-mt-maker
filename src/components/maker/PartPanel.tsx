@@ -21,6 +21,7 @@ import {
   FRECKLES_OPTIONS,
   HAIR_STYLES,
   MOUTH_SHAPES,
+  NOSE_SHAPES,
   POSE_OPTIONS,
   PROP_OPTIONS,
   SHOE_STYLES,
@@ -222,7 +223,7 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
           <div className="grid grid-cols-3 gap-1 rounded-xl bg-violet-100/80 p-1">
             {[
               { id: 'expression', label: '표정·눈색' },
-              { id: 'features', label: '눈·눈썹·입' },
+              { id: 'features', label: '눈·눈썹·코·입' },
               { id: 'extras', label: '볼터치·수염' },
             ].map((tab) => (
               <button
@@ -296,6 +297,22 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
                       onClick={() => onUpdate((p) => ({ ...p, eyebrowShape: item.id }))}
                     >
                       <PartThumbnail category="eyebrow" partId={item.id} />
+                    </SelectCard>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-1.5 text-xs font-bold text-violet-900">코 모양</p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+                  {NOSE_SHAPES.map((item) => (
+                    <SelectCard
+                      key={item.id}
+                      selected={(config.noseShape || 'shadow') === item.id}
+                      label={item.label}
+                      onClick={() => onUpdate((p) => ({ ...p, noseShape: item.id }))}
+                    >
+                      <PartThumbnail category="nose" partId={item.id} />
                     </SelectCard>
                   ))}
                 </div>

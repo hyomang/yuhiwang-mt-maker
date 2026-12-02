@@ -11,6 +11,7 @@ import type {
   FrecklesStyle,
   HairStyle,
   MouthShape,
+  NoseShape,
   PoseId,
   PropId,
   ShoeStyle,
@@ -25,8 +26,8 @@ export interface CategoryMeta {
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'body', label: '피부·체형', description: '피부색과 기본 체형을 선택해요' },
-  { id: 'face', label: '얼굴', description: '표정, 눈, 입, 볼터치를 꾸며보세요' },
-  { id: 'hair', label: '헤어', description: '다양한 헤어스타일과 컬러를 골라보세요' },
+  { id: 'face', label: '얼굴', description: '표정, 눈, 코, 입, 볼터치를 꾸며보세요' },
+  { id: 'hair', label: '헤어', description: '12가지 힙한 레이어드 헤어를 골라보세요' },
   { id: 'top', label: '상의', description: '단체복부터 캐주얼까지 상의를 선택해요' },
   { id: 'bottom', label: '하의', description: '어울리는 바지나 치마를 맞춰보세요' },
   { id: 'shoes', label: '신발', description: '스타일에 맞는 신발을 신겨주세요' },
@@ -57,30 +58,53 @@ export const EXPRESSIONS: PartOption<ExpressionType>[] = [
 ];
 
 export const EYE_SHAPES: PartOption<EyeShape>[] = [
-  { id: 'round', label: '동글 눈' },
-  { id: 'happy_arc', label: '눈웃음' },
-  { id: 'sparkle', label: '초롱 눈' },
-  { id: 'chic', label: '시크 눈' },
-  { id: 'cat', label: '고양이 눈' },
-  { id: 'gentle', label: '순한 눈' },
+  { id: 'big_sparkle', label: '초롱 빅아이' },
+  { id: 'chic_half', label: '시크 반눈' },
+  { id: 'sharp_cat', label: '고양이눈' },
+  { id: 'star_sparkle', label: '별 반짝 눈' },
+  { id: 'wink_eye', label: '윙크' },
+  { id: 'sleepy', label: '나른/졸린 눈' },
+  { id: 'heart_eye', label: '하트 눈' },
+  { id: 'side_glance', label: '곁눈질 시크' },
+  { id: 'dizzy', label: '뱅글뱅글 눈' },
+  { id: 'puppy', label: '강아지 순한 눈' },
+  { id: 'hero', label: '주인공 눈' },
+  { id: 'playful_x', label: 'X자 장난 눈' },
 ];
 
 export const EYEBROW_SHAPES: PartOption<EyebrowShape>[] = [
-  { id: 'normal', label: '기본 눈썹' },
-  { id: 'straight', label: '일자 눈썹' },
-  { id: 'raised', label: '올라간 눈썹' },
-  { id: 'droopy', label: '처진 눈썹' },
-  { id: 'thick', label: '두꺼운 눈썹' },
-  { id: 'arched', label: '아치형 눈썹' },
+  { id: 'thick_straight', label: '두꺼운 일자' },
+  { id: 'smirk_asym', label: '짝짝이 썩소' },
+  { id: 'frown_v', label: '찡그린 V' },
+  { id: 'bold_arch', label: '볼드 아치형' },
+  { id: 'droopy_soft', label: '처진 순한 눈썹' },
+  { id: 'surprised_high', label: '놀란 높은 눈썹' },
+  { id: 'relaxed_curve', label: '둥근 눈썹' },
+  { id: 'sharp_angle', label: '날카로운 눈썹' },
+  { id: 'wavy_playful', label: '장난 물결' },
+  { id: 'mini_dot', label: '미니 포인트' },
 ];
 
 export const MOUTH_SHAPES: PartOption<MouthShape>[] = [
-  { id: 'smile', label: '미소' },
-  { id: 'open_smile', label: '활짝 웃음' },
-  { id: 'cat', label: '고양이 입' },
-  { id: 'small', label: '작은 입' },
-  { id: 'flat', label: '일자 입' },
-  { id: 'pout', label: '뾰루퉁' },
+  { id: 'smirk', label: '씨익 썩소' },
+  { id: 'fang_grin', label: '송곳니 스마일' },
+  { id: 'cat_w', label: '고양이 ω 입' },
+  { id: 'tongue_out', label: '혀 내민 메롱' },
+  { id: 'cool_flat', label: '쿨 일자 썩소' },
+  { id: 'surprised_o', label: '놀란 O 입' },
+  { id: 'bubblegum', label: '풍선껌 부는 입' },
+  { id: 'lollipop', label: '사탕 문 입' },
+  { id: 'pout_triangle', label: '뾰루퉁 삼각' },
+  { id: 'wide_d', label: '활짝 D자 웃음' },
+  { id: 'wavy_nervous', label: '울먹 물결 입' },
+  { id: 'cheeky_o', label: '앙증 장난 입' },
+];
+
+export const NOSE_SHAPES: PartOption<NoseShape>[] = [
+  { id: 'none', label: '없음' },
+  { id: 'shadow', label: '그림자 코' },
+  { id: 'triangle', label: '미니 삼각 코' },
+  { id: 'round', label: '둥근 코' },
 ];
 
 export const BLUSH_OPTIONS: PartOption<BlushStyle>[] = [
@@ -106,16 +130,18 @@ export const BEARD_OPTIONS: PartOption<BeardStyle>[] = [
 
 export const HAIR_STYLES: PartOption<HairStyle>[] = [
   { id: 'none', label: '없음(민머리)' },
-  { id: 'short', label: '짧은 머리' },
-  { id: 'long', label: '긴 머리' },
-  { id: 'parted', label: '가르마 머리' },
-  { id: 'bangs', label: '앞머리' },
-  { id: 'curly', label: '곱슬머리' },
-  { id: 'bob', label: '단발머리' },
-  { id: 'ponytail', label: '포니테일' },
-  { id: 'twintails', label: '양갈래' },
-  { id: 'bun', label: '묶음머리' },
-  { id: 'sport', label: '스포츠머리' },
+  { id: 'see_through_long', label: '시스루뱅 긴생머리' },
+  { id: 'pukka_buns', label: '뿌까 만두머리' },
+  { id: 'layered_bob', label: '레이어드 단발' },
+  { id: 'ribbon_halfup', label: '리본 반묶음' },
+  { id: 'comma_wave', label: '쉼표 웨이브' },
+  { id: 'twotone_wolf', label: '투톤 울프컷' },
+  { id: 'starpin_twintails', label: '별핀 양갈래' },
+  { id: 'spiky_hero', label: '스파이키 주인공' },
+  { id: 'high_ponytail', label: '하이 포니테일' },
+  { id: 'hippie_perm', label: '히피펌' },
+  { id: 'hush_cut', label: '허쉬컷' },
+  { id: 'twoblock_short', label: '투블럭 숏컷' },
 ];
 
 export const TOP_STYLES: PartOption<TopStyle>[] = [

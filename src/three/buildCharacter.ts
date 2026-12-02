@@ -139,7 +139,7 @@ export function buildCharacterGroup(config: CharacterConfig): THREE.Group {
   // Crisp 1024x1024 Face Decal Plane on front flat face
   const faceTex = createFaceTexture(config);
   const facePlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(m.headW * 0.8, m.headH * 0.78),
+    new THREE.PlaneGeometry(m.headW * 0.86, m.headH * 0.82),
     new THREE.MeshStandardMaterial({
       map: faceTex,
       transparent: true,

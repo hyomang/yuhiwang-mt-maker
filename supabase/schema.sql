@@ -70,6 +70,15 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_submissions_idempotency_key
 
 ALTER TABLE public.submissions ENABLE ROW LEVEL SECURITY;
 
+-- 테이블 권한 명시 (service_role 전용 쓰기, authenticated는 RLS로 관리자만 조회/삭제)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+REVOKE ALL ON TABLE public.admin_users FROM anon;
+REVOKE ALL ON TABLE public.submissions FROM anon;
+GRANT ALL ON TABLE public.admin_users TO service_role;
+GRANT ALL ON TABLE public.submissions TO service_role;
+GRANT SELECT ON TABLE public.admin_users TO authenticated;
+GRANT SELECT, DELETE ON TABLE public.submissions TO authenticated;
+
 -- 일반 사용자(anon)는 타인의 제출물을 조회/수정/삭제할 수 없음
 -- 제출 INSERT는 서버 API(/api/submit)가 검증 후 service_role로만 수행
 DROP POLICY IF EXISTS "Admins can view all submissions" ON public.submissions;
