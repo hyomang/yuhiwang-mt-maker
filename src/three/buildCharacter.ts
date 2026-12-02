@@ -1,8 +1,48 @@
 import * as THREE from 'three';
-import type { CharacterConfig } from '../types/character';
+import type { CharacterConfig, FaceShape } from '../types/character';
 import { getBodyMetrics } from './dimensions';
 import { createFaceTexture } from './faceTexture';
-import { createMatteMaterial, createRoundedBox } from './materials';
+import { adjustHex, createMatteMaterial, createRoundedBox } from './materials';
+
+function createSculptedHeadGeometry(
+  w: number,
+  h: number,
+  d: number,
+  faceShape: FaceShape = 'square_soft',
+): THREE.BufferGeometry {
+  const radius = faceShape === 'round_chubby' ? Math.min(w, h, d) * 0.26 : 0.105;
+  const geo = createRoundedBox(w, h, d, radius, 6);
+  if (faceShape === 'square_soft') {
+    return geo;
+  }
+
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+
+    const ny = y / (h * 0.5); // -1..+1
+    if (faceShape === 'round_chubby') {
+      const cheekBoost = 1 + Math.max(0, 1 - ny * ny) * 0.08;
+      const jawTaper = ny < -0.35 ? 1 - Math.abs(ny + 0.35) * 0.12 : 1;
+      x *= cheekBoost * jawTaper;
+      z *= 1 + Math.max(0, 1 - ny * ny) * 0.05;
+    } else if (faceShape === 'slim_oval') {
+      const taper = ny < 0 ? 1 - Math.abs(ny) * 0.19 : 1 - ny * 0.06;
+      x *= taper * 0.94;
+      y *= 1.03;
+    } else if (faceShape === 'chibi_wide') {
+      const mochi = ny < 0 ? 1 + Math.abs(ny) * 0.09 : 1 - ny * 0.1;
+      x *= mochi;
+    }
+
+    pos.setXYZ(i, x, y, z);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  return geo;
+}
 import { buildAccessories } from './parts/accessories';
 import { buildBottomParts } from './parts/bottoms';
 import { buildHairGroup } from './parts/hair';
@@ -25,7 +65,11 @@ export function buildCharacterGroup(config: CharacterConfig): THREE.Group {
   const root = new THREE.Group();
   root.name = 'character_root';
 
-  const m = getBodyMetrics(config.bodyType);
+  const m = getBodyMetrics(config.bodyType, {
+    headScale: config.headScale ?? 1.0,
+    bodyWidthScale: config.bodyWidthScale ?? 1.0,
+    heightScale: config.heightScale ?? 1.0,
+  });
   const pose = getPoseSpec(config.pose, config.prop);
 
   const skinColor = config.skinColor;
@@ -121,7 +165,7 @@ export function buildCharacterGroup(config: CharacterConfig): THREE.Group {
   upperBodyPivot.add(headPivot);
 
   const headMesh = new THREE.Mesh(
-    createRoundedBox(m.headW, m.headH, m.headD, 0.095, 5),
+    createSculptedHeadGeometry(m.headW, m.headH, m.headD, config.faceShape || 'square_soft'),
     faceMat,
   );
   headMesh.castShadow = true;
@@ -136,10 +180,21 @@ export function buildCharacterGroup(config: CharacterConfig): THREE.Group {
     headPivot.add(ear);
   }
 
-  // Crisp 1024x1024 Face Decal Plane on front flat face
+  // Crisp 1024x1024 Face Decal Plane curved cleanly to match sculpted faceShape
   const faceTex = createFaceTexture(config);
+  const facePlaneGeo = new THREE.PlaneGeometry(m.headW * 0.84, m.headH * 0.8, 12, 12);
+  if (config.faceShape === 'round_chubby') {
+    const p = facePlaneGeo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const ny = p.getY(i) / (m.headH * 0.5);
+      const bulge = Math.max(0, 1 - ny * ny) * (m.headD * 0.028);
+      p.setZ(i, bulge);
+    }
+    p.needsUpdate = true;
+    facePlaneGeo.computeVertexNormals();
+  }
   const facePlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(m.headW * 0.86, m.headH * 0.82),
+    facePlaneGeo,
     new THREE.MeshStandardMaterial({
       map: faceTex,
       transparent: true,
@@ -149,7 +204,7 @@ export function buildCharacterGroup(config: CharacterConfig): THREE.Group {
       depthWrite: false,
     }),
   );
-  facePlane.position.set(0, 0.01, m.headD / 2 + 0.0025);
+  facePlane.position.set(0, 0.01, m.headD / 2 + 0.005);
   headPivot.add(facePlane);
 
   // Hair
@@ -233,14 +288,24 @@ export function buildCharacterGroup(config: CharacterConfig): THREE.Group {
 
     // Peace V-fingers on left hand when pose === 'peace'
     if (isCharLeft && pose.showPeaceFingers) {
-      const fingerA = new THREE.Mesh(createRoundedBox(0.045, 0.13, 0.045, 0.018), handMat);
-      fingerA.position.set(-0.038, -m.handH * 0.52, 0.01);
-      fingerA.rotation.z = -0.24;
+      const creaseMat = createMatteMaterial(adjustHex(handColor, -0.14), 0.72, 0.02);
+      const foldedPad = new THREE.Mesh(
+        createRoundedBox(m.handW * 0.85, 0.075, m.handD * 0.65, 0.025),
+        creaseMat,
+      );
+      foldedPad.position.set(0, -m.handH * 0.25, m.handD * 0.22);
+      handGroup.add(foldedPad);
+
+      const fingerA = new THREE.Mesh(createRoundedBox(0.056, 0.175, 0.056, 0.024), handMat);
+      fingerA.position.set(-0.055, -m.handH * 0.68, -0.01);
+      fingerA.rotation.z = -0.28;
+      fingerA.castShadow = true;
       handGroup.add(fingerA);
 
-      const fingerB = new THREE.Mesh(createRoundedBox(0.045, 0.13, 0.045, 0.018), handMat);
-      fingerB.position.set(0.038, -m.handH * 0.52, 0.01);
-      fingerB.rotation.z = 0.24;
+      const fingerB = new THREE.Mesh(createRoundedBox(0.056, 0.175, 0.056, 0.024), handMat);
+      fingerB.position.set(0.055, -m.handH * 0.68, -0.01);
+      fingerB.rotation.z = 0.28;
+      fingerB.castShadow = true;
       handGroup.add(fingerB);
     }
 

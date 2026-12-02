@@ -18,6 +18,7 @@ import {
   EXPRESSIONS,
   EYEBROW_SHAPES,
   EYE_SHAPES,
+  FACE_SHAPES,
   FRECKLES_OPTIONS,
   HAIR_STYLES,
   MOUTH_SHAPES,
@@ -71,8 +72,44 @@ const SelectCard: React.FC<SelectCardProps> = ({ selected, label, hint, onClick,
   </button>
 );
 
+interface SliderControlProps {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  formatValue?: (val: number) => string;
+  onChange: (val: number) => void;
+}
+
+const SliderControl: React.FC<SliderControlProps> = ({
+  label,
+  value,
+  min,
+  max,
+  step = 0.02,
+  formatValue = (v) => `${Math.round(v * 100)}%`,
+  onChange,
+}) => (
+  <label className="flex flex-col gap-1">
+    <div className="flex items-center justify-between text-[11px] font-bold text-violet-950">
+      <span>{label}</span>
+      <span className="font-mono text-violet-600">{formatValue(value)}</span>
+    </div>
+    <input
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={value}
+      onChange={(e) => onChange(parseFloat(e.target.value))}
+      className="h-1.5 w-full cursor-pointer accent-violet-600"
+    />
+  </label>
+);
+
 export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate }) => {
-  const [faceSubTab, setFaceSubTab] = useState<'expression' | 'features' | 'extras'>('expression');
+  const [faceSubTab, setFaceSubTab] = useState<'expression' | 'features' | 'ratios' | 'extras'>('expression');
   const [selectedAccId, setSelectedAccId] = useState<AccessoryId>('cap');
 
   const meta = CATEGORIES.find((c) => c.id === category)!;
@@ -166,6 +203,64 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
             </div>
           </div>
 
+          <div>
+            <p className="mb-2 text-xs font-bold text-violet-900">얼굴형</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+              {FACE_SHAPES.map((item) => (
+                <SelectCard
+                  key={item.id}
+                  selected={(config.faceShape || 'square_soft') === item.id}
+                  label={item.label}
+                  hint={item.hint}
+                  onClick={() => onUpdate((p) => ({ ...p, faceShape: item.id }))}
+                >
+                  <PartThumbnail category="faceShape" partId={item.id} accentColor={config.skinColor} />
+                </SelectCard>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-100 bg-violet-50/60 p-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold text-violet-950">신체·얼굴 크기 세부 조절</span>
+              <button
+                type="button"
+                onClick={() =>
+                  onUpdate((p) => ({
+                    ...p,
+                    headScale: 1.0,
+                    bodyWidthScale: 1.0,
+                    heightScale: 1.0,
+                  }))
+                }
+                className="text-[11px] font-bold text-violet-600 hover:underline"
+              >
+                비율 초기화
+              </button>
+            </div>
+            <SliderControl
+              label="얼굴 크기"
+              value={config.headScale ?? 1.0}
+              min={0.8}
+              max={1.22}
+              onChange={(v) => onUpdate((p) => ({ ...p, headScale: v }))}
+            />
+            <SliderControl
+              label="체격/어깨 너비"
+              value={config.bodyWidthScale ?? 1.0}
+              min={0.85}
+              max={1.2}
+              onChange={(v) => onUpdate((p) => ({ ...p, bodyWidthScale: v }))}
+            />
+            <SliderControl
+              label="전체 키"
+              value={config.heightScale ?? 1.0}
+              min={0.85}
+              max={1.18}
+              onChange={(v) => onUpdate((p) => ({ ...p, heightScale: v }))}
+            />
+          </div>
+
           <ColorPickerPanel
             label="전체 피부색"
             value={config.skinColor}
@@ -220,17 +315,18 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
       {/* 2. 얼굴 */}
       {category === 'face' && (
         <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-3 gap-1 rounded-xl bg-violet-100/80 p-1">
+          <div className="grid grid-cols-4 gap-1 rounded-xl bg-violet-100/80 p-1">
             {[
               { id: 'expression', label: '표정·눈색' },
-              { id: 'features', label: '눈·눈썹·코·입' },
-              { id: 'extras', label: '볼터치·수염' },
+              { id: 'features', label: '이목구비' },
+              { id: 'ratios', label: '크기·위치' },
+              { id: 'extras', label: '볼·수염' },
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setFaceSubTab(tab.id as typeof faceSubTab)}
-                className={`rounded-lg py-1.5 text-xs font-bold transition ${
+                className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
                   faceSubTab === tab.id
                     ? 'bg-white text-violet-900 shadow-xs'
                     : 'text-violet-700 hover:text-violet-950'
@@ -333,6 +429,86 @@ export const PartPanel: React.FC<PartPanelProps> = ({ category, config, onUpdate
                   ))}
                 </div>
               </div>
+            </div>
+          )}
+
+          {faceSubTab === 'ratios' && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-violet-100 bg-violet-50/60 p-3.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold text-violet-950">이목구비 크기 · 위치 세부 조절</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onUpdate((p) => ({
+                      ...p,
+                      eyeScale: 1.0,
+                      eyeSpacing: 1.0,
+                      eyeHeight: 0,
+                      browScale: 1.0,
+                      noseScale: 1.0,
+                      mouthScale: 1.0,
+                      mouthHeight: 0,
+                    }))
+                  }
+                  className="text-[11px] font-bold text-violet-600 hover:underline"
+                >
+                  기본값 복원
+                </button>
+              </div>
+
+              <SliderControl
+                label="눈 크기"
+                value={config.eyeScale ?? 1.0}
+                min={0.7}
+                max={1.35}
+                onChange={(v) => onUpdate((p) => ({ ...p, eyeScale: v }))}
+              />
+              <SliderControl
+                label="눈 간격"
+                value={config.eyeSpacing ?? 1.0}
+                min={0.75}
+                max={1.25}
+                onChange={(v) => onUpdate((p) => ({ ...p, eyeSpacing: v }))}
+              />
+              <SliderControl
+                label="눈 높이"
+                value={config.eyeHeight ?? 0}
+                min={-0.14}
+                max={0.14}
+                step={0.01}
+                formatValue={(v) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`}
+                onChange={(v) => onUpdate((p) => ({ ...p, eyeHeight: v }))}
+              />
+              <SliderControl
+                label="눈썹 크기"
+                value={config.browScale ?? 1.0}
+                min={0.7}
+                max={1.35}
+                onChange={(v) => onUpdate((p) => ({ ...p, browScale: v }))}
+              />
+              <SliderControl
+                label="코 크기"
+                value={config.noseScale ?? 1.0}
+                min={0.7}
+                max={1.35}
+                onChange={(v) => onUpdate((p) => ({ ...p, noseScale: v }))}
+              />
+              <SliderControl
+                label="입 크기"
+                value={config.mouthScale ?? 1.0}
+                min={0.7}
+                max={1.35}
+                onChange={(v) => onUpdate((p) => ({ ...p, mouthScale: v }))}
+              />
+              <SliderControl
+                label="입 높이"
+                value={config.mouthHeight ?? 0}
+                min={-0.12}
+                max={0.12}
+                step={0.01}
+                formatValue={(v) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`}
+                onChange={(v) => onUpdate((p) => ({ ...p, mouthHeight: v }))}
+              />
             </div>
           )}
 

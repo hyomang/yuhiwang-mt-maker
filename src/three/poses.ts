@@ -25,28 +25,30 @@ export function getPoseSpec(pose: PoseId, prop: PropId): CharacterPoseSpec {
 
   switch (pose) {
     case 'peace':
+      // Left arm bent cleanly upward so the V-fingers face broadside toward the viewer
       return {
-        torsoTilt: { x: 0, y: -0.06, z: 0.03 },
-        headTilt: { x: -0.04, y: 0.08, z: -0.06 },
-        leftShoulder: { x: -0.95, y: 0.15, z: 0.55 },
-        leftElbow: { x: -0.95, y: 0.1, z: -0.22 },
-        rightShoulder: hasProp ? { x: -0.65, y: 0, z: -0.18 } : { x: 0.06, y: 0, z: -0.12 },
-        rightElbow: hasProp ? { x: -0.45, y: 0, z: 0 } : { x: -0.15, y: 0, z: 0 },
-        leftHip: { x: 0, y: 0, z: 0.03 },
-        rightHip: { x: 0, y: 0, z: -0.03 },
+        torsoTilt: { x: 0, y: -0.05, z: 0.02 },
+        headTilt: { x: -0.03, y: 0.07, z: -0.05 },
+        leftShoulder: { x: -0.35, y: 0, z: 0.48 },
+        leftElbow: { x: -2.25, y: 0, z: -0.18 },
+        rightShoulder: hasProp ? { x: -0.68, y: 0, z: -0.14 } : { x: 0.04, y: 0, z: -0.08 },
+        rightElbow: hasProp ? { x: -0.45, y: 0, z: 0 } : { x: -0.14, y: 0, z: 0 },
+        leftHip: { x: 0, y: 0, z: 0.02 },
+        rightHip: { x: 0, y: 0, z: -0.02 },
         showPeaceFingers: true,
       };
 
     case 'wave':
+      // Raised overhead left arm with gentle inward elbow bend (elbow.x = 0 avoids outward twist)
       return {
-        torsoTilt: { x: 0, y: 0.05, z: -0.04 },
-        headTilt: { x: -0.03, y: -0.06, z: 0.08 },
-        leftShoulder: { x: -0.25, y: 0, z: 2.35 },
-        leftElbow: { x: -0.25, y: 0, z: -0.35 },
-        rightShoulder: hasProp ? { x: -0.65, y: 0, z: -0.16 } : { x: 0.08, y: 0, z: -0.14 },
-        rightElbow: hasProp ? { x: -0.45, y: 0, z: 0 } : { x: -0.15, y: 0, z: 0 },
-        leftHip: { x: 0, y: 0, z: 0.03 },
-        rightHip: { x: 0, y: 0, z: -0.03 },
+        torsoTilt: { x: 0, y: 0.04, z: -0.03 },
+        headTilt: { x: -0.02, y: -0.05, z: 0.07 },
+        leftShoulder: { x: -0.08, y: 0, z: 2.74 },
+        leftElbow: { x: 0, y: 0, z: -0.28 },
+        rightShoulder: hasProp ? { x: -0.68, y: 0, z: -0.14 } : { x: 0.05, y: 0, z: -0.09 },
+        rightElbow: hasProp ? { x: -0.45, y: 0, z: 0 } : { x: -0.14, y: 0, z: 0 },
+        leftHip: { x: 0, y: 0, z: 0.025 },
+        rightHip: { x: 0, y: 0, z: -0.025 },
         showPeaceFingers: false,
       };
 
@@ -54,40 +56,41 @@ export function getPoseSpec(pose: PoseId, prop: PropId): CharacterPoseSpec {
       return {
         torsoTilt: { x: -0.02, y: 0.04, z: 0 },
         headTilt: { x: 0.02, y: -0.04, z: 0 },
-        leftShoulder: { x: -0.82, y: 0, z: 0.24 },
-        leftElbow: { x: -0.42, y: 0, z: -1.18 },
+        leftShoulder: { x: -0.78, y: 0, z: 0.18 },
+        leftElbow: { x: -0.36, y: 0, z: -1.24 },
         rightShoulder: hasProp
-          ? { x: -0.78, y: 0, z: -0.28 }
-          : { x: -0.92, y: 0, z: -0.24 },
+          ? { x: -0.75, y: 0, z: -0.22 }
+          : { x: -0.88, y: 0, z: -0.18 },
         rightElbow: hasProp
-          ? { x: -0.62, y: 0, z: 0.22 }
-          : { x: -0.22, y: 0, z: 1.18 },
-        leftHip: { x: 0, y: 0, z: 0.025 },
-        rightHip: { x: 0, y: 0, z: -0.025 },
+          ? { x: -0.58, y: 0, z: 0.16 }
+          : { x: -0.18, y: 0, z: 1.24 },
+        leftHip: { x: 0, y: 0, z: 0.02 },
+        rightHip: { x: 0, y: 0, z: -0.02 },
         showPeaceFingers: false,
       };
 
     case 'cheer':
+      // Both arms raised high overhead curving slightly inward (elbow.x = 0 keeps arms natural)
       return {
-        torsoTilt: { x: -0.03, y: 0, z: 0 },
-        headTilt: { x: -0.06, y: 0, z: 0 },
-        leftShoulder: { x: -0.2, y: 0, z: 2.55 },
-        leftElbow: { x: -0.15, y: 0, z: -0.22 },
-        rightShoulder: { x: -0.2, y: 0, z: -2.55 },
-        rightElbow: { x: -0.15, y: 0, z: 0.22 },
-        leftHip: { x: 0, y: 0, z: 0.06 },
-        rightHip: { x: 0, y: 0, z: -0.06 },
+        torsoTilt: { x: -0.02, y: 0, z: 0 },
+        headTilt: { x: -0.05, y: 0, z: 0 },
+        leftShoulder: { x: -0.06, y: 0, z: 2.86 },
+        leftElbow: { x: 0, y: 0, z: -0.2 },
+        rightShoulder: { x: -0.06, y: 0, z: -2.86 },
+        rightElbow: { x: 0, y: 0, z: 0.2 },
+        leftHip: { x: 0, y: 0, z: 0.05 },
+        rightHip: { x: 0, y: 0, z: -0.05 },
         showPeaceFingers: false,
       };
 
     case 'hold_prop':
       return {
-        torsoTilt: { x: 0, y: -0.08, z: 0 },
-        headTilt: { x: -0.02, y: 0.08, z: 0 },
-        leftShoulder: { x: 0.08, y: 0, z: 0.14 },
-        leftElbow: { x: -0.18, y: 0, z: 0 },
-        rightShoulder: { x: -0.95, y: 0, z: -0.24 },
-        rightElbow: { x: -0.58, y: 0, z: 0.08 },
+        torsoTilt: { x: 0, y: -0.07, z: 0 },
+        headTilt: { x: -0.02, y: 0.07, z: 0 },
+        leftShoulder: { x: 0.06, y: 0, z: 0.11 },
+        leftElbow: { x: -0.16, y: 0, z: 0 },
+        rightShoulder: { x: -0.88, y: 0, z: -0.18 },
+        rightElbow: { x: -0.62, y: 0, z: 0.08 },
         leftHip: { x: 0, y: 0, z: 0.02 },
         rightHip: { x: 0, y: 0, z: -0.02 },
         showPeaceFingers: false,
@@ -97,16 +100,16 @@ export function getPoseSpec(pose: PoseId, prop: PropId): CharacterPoseSpec {
       return {
         torsoTilt: { x: -0.02, y: 0, z: 0 },
         headTilt: { x: 0, y: 0, z: 0 },
-        leftShoulder: { x: -0.15, y: 0, z: 0.65 },
-        leftElbow: { x: -0.22, y: 0, z: -1.12 },
+        leftShoulder: { x: -0.12, y: 0, z: 0.56 },
+        leftElbow: { x: -0.18, y: 0, z: -1.06 },
         rightShoulder: hasProp
-          ? { x: -0.75, y: 0, z: -0.22 }
-          : { x: -0.15, y: 0, z: -0.65 },
+          ? { x: -0.72, y: 0, z: -0.18 }
+          : { x: -0.12, y: 0, z: -0.56 },
         rightElbow: hasProp
-          ? { x: -0.55, y: 0, z: 0.1 }
-          : { x: -0.22, y: 0, z: 1.12 },
-        leftHip: { x: 0, y: 0, z: 0.04 },
-        rightHip: { x: 0, y: 0, z: -0.04 },
+          ? { x: -0.52, y: 0, z: 0.08 }
+          : { x: -0.18, y: 0, z: 1.06 },
+        leftHip: { x: 0, y: 0, z: 0.035 },
+        rightHip: { x: 0, y: 0, z: -0.035 },
         showPeaceFingers: false,
       };
 
@@ -115,10 +118,10 @@ export function getPoseSpec(pose: PoseId, prop: PropId): CharacterPoseSpec {
       return {
         torsoTilt: ZERO,
         headTilt: ZERO,
-        leftShoulder: { x: 0.04, y: 0, z: 0.11 },
-        leftElbow: { x: -0.14, y: 0, z: 0 },
-        rightShoulder: hasProp ? { x: -0.72, y: 0, z: -0.16 } : { x: 0.04, y: 0, z: -0.11 },
-        rightElbow: hasProp ? { x: -0.52, y: 0, z: 0.06 } : { x: -0.14, y: 0, z: 0 },
+        leftShoulder: { x: 0.03, y: 0, z: 0.08 },
+        leftElbow: { x: -0.12, y: 0, z: 0 },
+        rightShoulder: hasProp ? { x: -0.72, y: 0, z: -0.12 } : { x: 0.03, y: 0, z: -0.08 },
+        rightElbow: hasProp ? { x: -0.52, y: 0, z: 0.06 } : { x: -0.12, y: 0, z: 0 },
         leftHip: { x: 0, y: 0, z: 0.015 },
         rightHip: { x: 0, y: 0, z: -0.015 },
         showPeaceFingers: false,

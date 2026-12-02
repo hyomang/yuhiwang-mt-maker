@@ -3,6 +3,7 @@ import type { CharacterConfig } from '../../src/types/character';
 const HEX_COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
 
 const BODY_TYPES = new Set(['standard', 'slim', 'chubby', 'tall']);
+const FACE_SHAPES = new Set(['square_soft', 'round_chubby', 'slim_oval', 'chibi_wide']);
 const EYE_SHAPES = new Set([
   'big_sparkle',
   'chic_half',
@@ -203,6 +204,30 @@ export function validateCharacterConfig(
 
   if (c.noseShape !== undefined && (typeof c.noseShape !== 'string' || !NOSE_SHAPES.has(c.noseShape))) {
     return { ok: false, error: '유효하지 않은 파츠 값입니다: noseShape' };
+  }
+  if (c.faceShape !== undefined && (typeof c.faceShape !== 'string' || !FACE_SHAPES.has(c.faceShape))) {
+    return { ok: false, error: '유효하지 않은 파츠 값입니다: faceShape' };
+  }
+
+  const numericRanges: Array<[string, number, number]> = [
+    ['headScale', 0.75, 1.3],
+    ['bodyWidthScale', 0.8, 1.25],
+    ['heightScale', 0.8, 1.25],
+    ['eyeScale', 0.65, 1.45],
+    ['eyeSpacing', 0.7, 1.3],
+    ['eyeHeight', -0.18, 0.18],
+    ['browScale', 0.65, 1.45],
+    ['mouthScale', 0.65, 1.45],
+    ['mouthHeight', -0.18, 0.18],
+    ['noseScale', 0.65, 1.45],
+  ];
+  for (const [key, min, max] of numericRanges) {
+    if (c[key] !== undefined) {
+      const val = c[key];
+      if (typeof val !== 'number' || !Number.isFinite(val) || val < min || val > max) {
+        return { ok: false, error: `비율 수치 범위가 올바르지 않습니다: ${key}` };
+      }
+    }
   }
 
   for (const [key, allowed] of enumChecks) {

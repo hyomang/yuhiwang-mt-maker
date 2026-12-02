@@ -66,11 +66,19 @@ export function createFaceTexture(config: CharacterConfig): THREE.CanvasTexture 
   ctx.clearRect(0, 0, 1024, 1024);
 
   const cx = 512;
-  const eyeY = 470;
-  const eyeOffsetX = 212;
-  const browY = 300;
-  const noseY = 595;
-  const mouthY = 735;
+  const eyeScale = config.eyeScale ?? 1.0;
+  const eyeSpacing = config.eyeSpacing ?? 1.0;
+  const eyeHeightShift = (config.eyeHeight ?? 0) * -420;
+  const browScale = config.browScale ?? 1.0;
+  const noseScale = config.noseScale ?? 1.0;
+  const mouthScale = config.mouthScale ?? 1.0;
+  const mouthHeightShift = (config.mouthHeight ?? 0) * -420;
+
+  const eyeY = 470 + eyeHeightShift;
+  const eyeOffsetX = 212 * eyeSpacing;
+  const browY = 300 + eyeHeightShift - (eyeScale - 1) * 45;
+  const noseY = 595 + eyeHeightShift * 0.4 + mouthHeightShift * 0.35;
+  const mouthY = 735 + mouthHeightShift;
 
   const faceSkin = config.syncFaceHandColor ? config.skinColor : config.faceColor;
   const eyeType = normalizeEyeShape(config.eyeShape);
@@ -157,6 +165,7 @@ export function createFaceTexture(config: CharacterConfig): THREE.CanvasTexture 
   if (noseType !== 'none') {
     ctx.save();
     ctx.translate(cx, noseY);
+    ctx.scale(noseScale, noseScale);
     if (noseType === 'shadow') {
       ctx.fillStyle = adjustHex(faceSkin, -0.18);
       ctx.beginPath();
@@ -312,6 +321,7 @@ export function createFaceTexture(config: CharacterConfig): THREE.CanvasTexture 
   const drawSingleEye = (x: number, y: number, side: -1 | 1) => {
     ctx.save();
     ctx.translate(x, y);
+    ctx.scale(eyeScale, eyeScale);
 
     // Expression wink OR wink_eye overrides right eye (viewer's right, side === 1)
     if ((config.expression === 'wink' || eyeType === 'wink_eye') && side === 1) {
@@ -567,6 +577,7 @@ export function createFaceTexture(config: CharacterConfig): THREE.CanvasTexture 
 
     ctx.translate(x, y + yOffset);
     ctx.rotate(tilt);
+    ctx.scale(browScale, browScale);
 
     ctx.strokeStyle = '#111111';
     ctx.fillStyle = '#111111';
@@ -662,6 +673,7 @@ export function createFaceTexture(config: CharacterConfig): THREE.CanvasTexture 
   // 7. Mouth (Bold 12 styles)
   ctx.save();
   ctx.translate(cx, mouthY);
+  ctx.scale(mouthScale, mouthScale);
   ctx.strokeStyle = '#111111';
   ctx.lineWidth = 18;
   ctx.lineCap = 'round';

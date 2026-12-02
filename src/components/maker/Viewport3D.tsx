@@ -41,8 +41,8 @@ interface CameraResetBridgeProps {
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
 }
 
-const FRONT_POS: [number, number, number] = [0.55, 1.5, 4.75];
-const FRONT_TARGET: [number, number, number] = [0, 1.05, 0];
+const FRONT_POS: [number, number, number] = [0.55, 1.48, 5.0];
+const FRONT_TARGET: [number, number, number] = [0, 1.08, 0];
 
 const CameraResetBridge: React.FC<CameraResetBridgeProps> = ({ resetSignal, controlsRef }) => {
   const { camera } = useThree();
@@ -132,8 +132,8 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({ config, onRandomize }) =
         <CameraResetBridge resetSignal={resetCounter} controlsRef={controlsRef} />
       </Canvas>
 
-      {/* Top-left hint badge */}
-      <div className="pointer-events-none absolute left-3 top-3 rounded-full border border-violet-200/80 bg-white/85 px-3 py-1 text-[11px] font-semibold text-violet-800 shadow-xs backdrop-blur-xs">
+      {/* Top-left hint badge (hidden on narrow mobile screens so it never obscures the character) */}
+      <div className="pointer-events-none absolute left-3 top-3 hidden rounded-full border border-violet-200/80 bg-white/85 px-3 py-1 text-[11px] font-semibold text-violet-800 shadow-xs backdrop-blur-xs sm:block">
         드래그로 360° 회전 · 스크롤/핀치로 확대
       </div>
 

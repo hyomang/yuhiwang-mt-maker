@@ -8,6 +8,7 @@ import type {
   ExpressionType,
   EyebrowShape,
   EyeShape,
+  FaceShape,
   FrecklesStyle,
   HairStyle,
   MouthShape,
@@ -47,6 +48,13 @@ export const BODY_TYPES: PartOption<BodyType>[] = [
   { id: 'slim', label: '슬림형', hint: '날렵한 실루엣' },
   { id: 'chubby', label: '통통형', hint: '귀여운 둥글 실루엣' },
   { id: 'tall', label: '키큰형', hint: '시원한 기럭지' },
+];
+
+export const FACE_SHAPES: PartOption<FaceShape>[] = [
+  { id: 'square_soft', label: '둥근 네모형', hint: '기본 블록 실루엣' },
+  { id: 'round_chubby', label: '동글 통통형', hint: '부드러운 볼 라인' },
+  { id: 'slim_oval', label: '갸름 계란형', hint: '날렵한 턱선' },
+  { id: 'chibi_wide', label: '찹쌀떡형', hint: '귀여운 볼빵빵' },
 ];
 
 export const EXPRESSIONS: PartOption<ExpressionType>[] = [

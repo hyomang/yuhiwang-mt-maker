@@ -10,6 +10,7 @@ export type CategoryId =
   | 'pose';
 
 export type BodyType = 'standard' | 'slim' | 'chubby' | 'tall';
+export type FaceShape = 'square_soft' | 'round_chubby' | 'slim_oval' | 'chibi_wide';
 
 export type EyeShape =
   | 'big_sparkle'
@@ -163,6 +164,10 @@ export interface CharacterConfig {
   // 피부 및 신체
   skinColor: string;
   bodyType: BodyType;
+  faceShape: FaceShape;
+  headScale: number;
+  bodyWidthScale: number;
+  heightScale: number;
   syncFaceHandColor: boolean;
   faceColor: string;
   handColor: string;
@@ -170,9 +175,16 @@ export interface CharacterConfig {
   // 얼굴
   eyeShape: EyeShape;
   eyeColor: string;
+  eyeScale: number;
+  eyeSpacing: number;
+  eyeHeight: number;
   eyebrowShape: EyebrowShape;
+  browScale: number;
   mouthShape: MouthShape;
+  mouthScale: number;
+  mouthHeight: number;
   noseShape: NoseShape;
+  noseScale: number;
   expression: ExpressionType;
   blush: BlushStyle;
   freckles: FrecklesStyle;
@@ -220,18 +232,29 @@ export const DEFAULT_ACCESSORY_COLORS: Record<AccessoryId, string> = {
 };
 
 export const DEFAULT_CHARACTER_CONFIG: CharacterConfig = {
-  version: 2,
+  version: 3,
   skinColor: '#FDE0C8',
   bodyType: 'standard',
+  faceShape: 'square_soft',
+  headScale: 1.0,
+  bodyWidthScale: 1.0,
+  heightScale: 1.0,
   syncFaceHandColor: true,
   faceColor: '#FDE0C8',
   handColor: '#FDE0C8',
 
   eyeShape: 'big_sparkle',
   eyeColor: '#7C3AED',
+  eyeScale: 1.0,
+  eyeSpacing: 1.0,
+  eyeHeight: 0,
   eyebrowShape: 'relaxed_curve',
+  browScale: 1.0,
   mouthShape: 'wide_d',
+  mouthScale: 1.0,
+  mouthHeight: 0,
   noseShape: 'shadow',
+  noseScale: 1.0,
   expression: 'happy',
   blush: 'soft',
   freckles: 'none',

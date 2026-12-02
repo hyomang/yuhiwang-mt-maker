@@ -4,6 +4,7 @@ import type { CategoryId } from '../../types/character';
 interface PartThumbnailProps {
   category:
     | CategoryId
+    | 'faceShape'
     | 'expression'
     | 'eye'
     | 'eyebrow'
@@ -22,6 +23,25 @@ export const PartThumbnail: React.FC<PartThumbnailProps> = ({
   accentColor = '#7c3aed',
 }) => {
   const stroke = '#3b0764';
+
+  if (category === 'faceShape') {
+    return (
+      <svg viewBox="0 0 64 64" className="w-10 h-10">
+        {partId === 'round_chubby' && (
+          <ellipse cx="32" cy="32" rx="20" ry="19" fill={accentColor} stroke={stroke} strokeWidth="2.4" />
+        )}
+        {partId === 'slim_oval' && (
+          <path d="M16 20 Q16 12 32 12 Q48 12 48 20 L45 42 Q39 52 32 52 Q25 52 19 42 Z" fill={accentColor} stroke={stroke} strokeWidth="2.4" />
+        )}
+        {partId === 'chibi_wide' && (
+          <path d="M18 16 Q32 13 46 16 L51 36 Q51 49 32 49 Q13 49 13 36 Z" fill={accentColor} stroke={stroke} strokeWidth="2.4" />
+        )}
+        {partId === 'square_soft' && (
+          <rect x="13" y="13" width="38" height="38" rx="10" fill={accentColor} stroke={stroke} strokeWidth="2.4" />
+        )}
+      </svg>
+    );
+  }
 
   if (category === 'body') {
     const widths: Record<string, number> = { standard: 22, slim: 17, chubby: 28, tall: 20 };
